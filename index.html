@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>応用数学Ⅰ 試験対策まとめプリント（完全版）</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX for beautiful math equations -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+    <style>
+        :root {
+            --transition-speed: 0.3s;
+
+            /* Light Theme Variables */
+            --bg-color: #f8fafc;
+            --container-bg: #ffffff;
+            --sidebar-bg: #f1f5f9;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --accent-color: #0d9488;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --code-bg: #f1f5f9;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Variables */
+            --bg-color: #0f172a;
+            --container-bg: #1e293b;
+            --sidebar-bg: #111827;
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8;
+            --primary-color: #3b82f6;
+            --primary-hover: #60a5fa;
+            --primary-light: #1e3a8a;
+            --accent-color: #14b8a6;
+            --border-color: #334155;
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+            --code-bg: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        /* Sidebar navigation */
+        aside {
+            width: 320px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+            z-index: 10;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .sidebar-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+            line-height: 1.3;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-nav a:hover, .sidebar-nav a.active {
+            color: var(--text-color);
+            background-color: var(--container-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .sidebar-nav a.active {
+            border-left: 4px solid var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* Main content area */
+        main {
+            margin-left: 320px;
+            flex-grow: 1;
+            padding: 3rem;
+            max-width: 1000px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .header-info h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-info p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle-btn {
+            background: var(--container-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-1px);
+        }
+
+        /* Sheet Sections */
+        .sheet-section {
+            background-color: var(--container-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 4rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            transition: all var(--transition-speed);
+        }
+
+        .sheet-section h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .sheet-section h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .sheet-section h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-color);
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cards and Visual Blocks */
+        .formula-card {
+            background: var(--primary-light);
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1.5rem 0;
+            box-shadow: var(--card-shadow);
+        }
+
+        [data-theme="dark"] .formula-card {
+            background: var(--primary-light);
+        }
+
+        .formula-card h5 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-color);
+        }
+
+        .math-block {
+            overflow-x: auto;
+            margin: 1.2rem 0;
+            padding: 0.5rem 0;
+        }
+
+        /* Visual Card for diagrams */
+        .visual-card {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+
+        .visual-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .visual-card .caption {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.75rem;
+            font-weight: 500;
+        }
+
+        [data-theme="dark"] .visual-card {
+            background-color: #1e293b;
+        }
+
+        .solve-step {
+            background: var(--bg-color);
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border: 1px dashed var(--border-color);
+        }
+
+        .solve-step h5 {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .answer-box {
+            background: #f0fdf4;
+            border-left: 5px solid #22c55e;
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 1rem;
+            font-weight: 700;
+            color: #15803d;
+        }
+
+        [data-theme="dark"] .answer-box {
+            background: #14532d;
+            color: #dcfce7;
+            border-color: #22c55e;
+        }
+
+        /* Print styling optimized for A4 */
+        @media print {
+            aside {
+                display: none;
+            }
+            main {
+                margin-left: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+            .sheet-section {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                margin-bottom: 0;
+                page-break-before: always;
+            }
+            .sheet-section:first-of-type {
+                page-break-before: avoid;
+            }
+            .theme-toggle-btn, .controls {
+                display: none;
+            }
+            body {
+                background-color: white;
+                color: black;
+            }
+            .formula-card {
+                background: #f8fafc !important;
+                border-color: #94a3b8 !important;
+            }
+            .solve-step {
+                background: #ffffff !important;
+                border-color: #cbd5e1 !important;
+            }
+            .answer-box {
+                background: #f8fafc !important;
+                border-color: #22c55e !important;
+                color: black !important;
+            }
+            .visual-card {
+                background-color: white !important;
+                border-color: #e2e8f0 !important;
+                page-break-inside: avoid;
+            }
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            aside {
+                position: relative;
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                padding: 1.5rem;
+            }
+            main {
+                margin-left: 0;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div class="sidebar-title">応用数学Ⅰ<br>対策まとめプリント</div>
+        <ul class="sidebar-nav">
+            <li><a href="#sheet1" class="active">【シート1】重要公式・定理まとめ</a></li>
+            <li><a href="#sheet2">【シート2】問題判定と解法アプローチ</a></li>
+            <li><a href="#sheet3">【シート3】厳選頻出テーマ 記述解答プロセス</a></li>
+            <li><a href="#sheet4">【シート4】全演習問題・詳細解答（完全版）</a></li>
+            <li><a href="#sheet5" style="color: #f0a030; font-weight: 700;">⚡【シート5】暗記必須事項まとめ</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <header>
+            <div class="header-info">
+                <h1>応用数学Ⅰ 試験対策まとめプリント（完全版）</h1>
+                <p>最重要公式、解法の判定パターン、および記述問題の完全な計算・解答プロセス</p>
+            </div>
+            <div class="controls">
+                <button class="theme-toggle-btn" id="themeToggleBtn">
+                    <span id="themeBtnText">Dark Mode</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- SHEET 1 -->
+        <section class="sheet-section" id="sheet1">
+            <h2>【シート1】重要公式・定理まとめ（完全版）</h2>
+            <p>試験前に確実に暗記しておくべき重要な公式、定理、および対応表の一覧です。</p>
+
+            <h3>(1) 複素数と微分</h3>
+            
+            <div class="formula-card">
+                <h5>1. オイラーの公式</h5>
+                <div class="math-block">
+                    $$e^{j\theta} = \cos\theta + j\sin\theta$$
+                </div>
+                <p>極形式 $z = r(\cos\theta + j\sin\theta)$ は、オイラーの公式により $z = r e^{j\theta}$ と極めて簡潔に記述できます。$j$ は虚数単位を表します。</p>
+                
+                <div class="visual-card">
+                    <img src="images/math_complex_roots.png" alt="複素平面と複素数の根">
+                    <div class="caption">参考図：複素平面上での $n$ 乗根（$z^3 = -4\sqrt{3} + 4j$ の3解）の幾何学的配置（$120^\circ$ 間隔）</div>
+                </div>
+            </div>
+
+            <div class="formula-card">
+                <h5>2. 共役複素数の実部・虚部表現</h5>
+                <div class="math-block">
+                    $$\text{Re}(\alpha) = \frac{\alpha + \bar{\alpha}}{2}, \quad \text{Im}(\alpha) = \frac{\alpha - \bar{\alpha}}{2j}$$
+                </div>
+                <p>共役な複素数の和をとると虚部が打ち消し合って実部のみが残り、差をとると実部が相殺されて虚部のみが残る性質を利用します。</p>
+            </div>
+
+            <div class="formula-card">
+                <h5>3. コーシー・リーマンの微分方程式（正則の必要十分条件）</h5>
+                <p>複素関数 $f(z) = u(x, y) + jv(x, y)$ が正則（微分可能）であるための必要十分条件：</p>
+                <div class="math-block">
+                    $$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \quad \frac{\partial v}{\partial x} = -\frac{\partial u}{\partial y}$$
+                </div>
+                <div class="visual-card">
+                    <img src="images/math_mobius_mapping.png" alt="メビウス写像">
+                    <div class="caption">参考図：正則関数（メビウス変換 $w = \frac{2z-j}{z+j}$）による、複素領域の等角写像</div>
+                </div>
+            </div>
+
+            <h3>(2) 複素積分と留数</h3>
+
+            <div class="formula-card">
+                <h5>1. コーシーの積分公式</h5>
+                <p>関数 $f(z)$ が閉路 $C$ の内部および周上で正則であり、 $\alpha$ が $C$ の内部の点であるとき：</p>
+                <div class="math-block">
+                    $$f(\alpha) = \frac{1}{2j\pi} \oint_C \frac{f(z)}{z-\alpha} dz$$
+                </div>
+            </div>
+
+            <div class="formula-card">
+                <h5>2. コーシーの積分公式（高階微分版）</h5>
+                <div class="math-block">
+                    $$f^{(n)}(\alpha) = \frac{n!}{2j\pi} \oint_C \frac{f(z)}{(z-\alpha)^{n+1}} dz \implies \oint_C \frac{f(z)}{(z-\alpha)^{n+1}} dz = \frac{2j\pi}{n!} f^{(n)}(\alpha)$$
+                </div>
+                <p>分母のべき乗数が2乗以上の特異点を持つ周回積分は、この高階微分公式に帰着させます。</p>
+            </div>
+
+            <div class="formula-card">
+                <h5>3. $m$ 位の極 $z_0$ における留数の直接計算公式</h5>
+                <div class="math-block">
+                    $$\text{Res}[f, z_0] = \frac{1}{(m-1)!} \lim_{z \to z_0} \frac{d^{m-1}}{dz^{m-1}} \left\{ (z-z_0)^m f(z) \right\}$$
+                </div>
+                <p>1位の極の場合は $m=1$ となり、 $\text{Res}[f, z_0] = \lim_{z \to z_0} (z-z_0) f(z)$ に簡略化されます。</p>
+            </div>
+
+            <div class="formula-card">
+                <h5>4. 留数定理</h5>
+                <p>閉路 $C$ の内部に $n$ 個の孤立特異点 $z_1, z_2, \dots, z_n$ が存在し、それらを除いて正則であるとき：</p>
+                <div class="math-block">
+                    $$\oint_C f(z) dz = 2j\pi \sum_{k=1}^n \text{Res}[f, z_k]$$
+                </div>
+                <div class="visual-card">
+                    <img src="images/math_contour_poles.png" alt="特異点と積分路の可視化">
+                    <div class="caption">参考図：被積分関数の極（特異点）と、それらを囲む積分路（境界線）の位置関係</div>
+                </div>
+            </div>
+
+            <h3>(3) ラプラス変換</h3>
+
+            <div class="formula-card">
+                <h5>1. 主要関数のラプラス変換対</h5>
+                <ul>
+                    <li>単位ステップ関数 $U(t)$ または $1$: $\mathcal{L}[1] = \frac{1}{s}$</li>
+                    <li>指数関数 $e^{at}$: $\mathcal{L}[e^{at}] = \frac{1}{s-a}$</li>
+                    <li>べき乗関数 $\frac{t^{n-1}}{(n-1)!}$: $\mathcal{L}\left[\frac{t^{n-1}}{(n-1)!}\right] = \frac{1}{s^n}$</li>
+                    <li>正弦波 $\sin at$: $\mathcal{L}[\sin at] = \frac{a}{s^2+a^2}$</li>
+                    <li>余弦波 $\cos at$: $\mathcal{L}[\cos at] = \frac{s}{s^2+a^2}$</li>
+                </ul>
+            </div>
+
+            <div class="formula-card">
+                <h5>2. ラプラス変換の主要な性質</h5>
+                <ul>
+                    <li><strong>第1移動法則</strong>: $\mathcal{L}[e^{at} f(t)] = F(s-a) \iff \mathcal{L}^{-1}[F(s-a)] = e^{at} f(t)$</li>
+                    <li><strong>第2移動法則</strong>: $\mathcal{L}[U(t-a) f(t-a)] = e^{-as} F(s)$</li>
+                    <li><strong>微分法則 (1階)</strong>: $\mathcal{L}[f'(t)] = sF(s) - f(0)$</li>
+                    <li><strong>微分法則 (2階)</strong>: $\mathcal{L}[f''(t)] = s^2 F(s) - s f(0) - f'(0)$</li>
+                </ul>
+                <div class="visual-card">
+                    <img src="images/math_rl_transient.png" alt="RL回路の過渡応答">
+                    <div class="caption">参考図：ラプラス逆変換で求まる、RL直列回路のインパルス過渡応答（時定数での減衰特性）</div>
+                </div>
+            </div>
+            
+            <div class="visual-card">
+                <img src="images/math_fourier_approx.png" alt="フーリエ近似">
+                <div class="caption">参考図：矩形波のフーリエ級数展開の近似精度と調和合成の収束</div>
+            </div>
+        </section>
+
+        <!-- SHEET 2 -->
+        <section class="sheet-section" id="sheet2">
+            <h2>【シート2】問題判定と解法アプローチ</h2>
+            <p>試験問題を見た瞬間に、どの「解法の型」を適用し、どのように「最初の一歩」を踏み出すべきかの早見表です。</p>
+
+            <div class="formula-card" style="border-left-color: var(--accent-color);">
+                <h5>【問A】複素平面上の周回積分</h5>
+                <p><strong>問題</strong>: 周回積分 $\oint_C \frac{ze^z}{\left( z + \frac{j\pi}{2} \right)^2} dz \quad (C: |z| = 2)$ を求めよ。</p>
+                <ul>
+                    <li><strong>適用する型</strong>: **型3（複素積分の解法選択 / コーシーの積分公式高階微分版）**</li>
+                    <li><strong>最初の一歩（方針）</strong>: 
+                        被積分関数の分母を $0$ にする特異点 $z_0 = -\frac{j\pi}{2}$ の絶対値を計算し、積分路 $C$ の内部にあるかを確認する。
+                        $$\left| -\frac{j\pi}{2} \right| = \frac{\pi}{2} \approx 1.57 < 2$$
+                        これは $C: |z|=2$ の内部にあると判定できるため、コーシーの積分公式（高階微分版、分母が2乗なので $n=1$）を適用して解く。
+                    </li>
+                </ul>
+            </div>
+
+            <div class="formula-card" style="border-left-color: var(--accent-color);">
+                <h5>【問B】実関数の広義積分</h5>
+                <p><strong>問題</strong>: 広義積分 $\int_{-\infty}^\infty \frac{1}{x^2 + 9} dx$ を求めよ。</p>
+                <ul>
+                    <li><strong>適用する型</strong>: **型4（実有理関数の広義積分への応用）**</li>
+                    <li><strong>最初の一歩（方針）</strong>: 
+                        実関数を複素関数化し、分母 $z^2+9=0$ より極 $z = 3j, -3j$ を求める。
+                        このうち、上半平面（$\text{Im}(z) > 0$）に含まれる極 $z = 3j$ のみを抽出する。
+                        上半平面を囲む半円状の積分路において留数定理を適用し、 $2j\pi \cdot \text{Res}[F, 3j]$ を計算する方針を立てる。
+                    </li>
+                </ul>
+            </div>
+
+            <div class="formula-card" style="border-left-color: var(--accent-color);">
+                <h5>【問C】ラプラス逆変換</h5>
+                <p><strong>問題</strong>: ラプラス逆変換 $\mathcal{L}^{-1}\left[ \frac{1}{s^2 - 4s + 1} \right]$ を求めよ。</p>
+                <ul>
+                    <li><strong>適用する型</strong>: **型5（平方完成と第1移動定理の適用）**</li>
+                    <li><strong>最初の一歩（方針）</strong>: 
+                        分母の2次式が実数範囲で因数分解しにくいため、平方完成を行う。
+                        $$s^2 - 4s + 1 = (s-2)^2 - 3$$
+                        これにより、基本公式 $\mathcal{L}^{-1}\left[\frac{1}{s^2-a^2}\right] = \frac{1}{a}\sinh at$ と第1移動定理による $s \to s-2$ のシフト（$e^{2t}$ が掛かる）の組み合わせに帰着させる。
+                    </li>
+                </ul>
+            </div>
+
+            <div class="formula-card" style="border-left-color: var(--accent-color);">
+                <h5>【問D】共役調和関数と正則関数の復元</h5>
+                <p><strong>問題</strong>: 実部 $u(x, y) = e^x \cos y$ のとき、 $f(z) = u + jv$ が正則となる共役調和関数 $v(x, y)$ を求めよ。</p>
+                <ul>
+                    <li><strong>適用する型</strong>: **型2（共役調和関数からの正則関数の復元）**</li>
+                    <li><strong>最初の一歩（方針）</strong>: 
+                        与えられた実部 $u$ を $x$ で偏微分して $\frac{\partial u}{\partial x} = e^x \cos y$ を得る。
+                        コーシー・リーマンの関係式 $\frac{\partial v}{\partial y} = \frac{\partial u}{\partial x}$ から、 $\frac{\partial v}{\partial y} = e^x \cos y$ となる。
+                        これを $y$ で偏積分することで、 $v(x, y) = e^x \sin y + C(x)$ という $v$ の一般形を導き出す。
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SHEET 3 -->
+        <section class="sheet-section" id="sheet3">
+            <h2>【シート3】厳選頻出テーマ 記述解答プロセス（記入済み）</h2>
+            <p>計算ミスを防ぐための重要な途中ステップと、記述試験で減点されないための完全な解答記述です。</p>
+
+            <h3>【第1問】複素積分と高階微分公式</h3>
+            <p><strong>問題</strong>: 周回積分 $\oint_C \frac{2z^2 + 1}{(z-1)^3} dz \quad (C: |z-1|=1)$ を計算せよ。</p>
+            
+            <div class="solve-step">
+                <h5>ステップ1: 特異点と極の位数の確認</h5>
+                <p>被積分関数の分母が $0$ となる点 $z=1$ は **3位の極** である。これは閉曲線 $C: |z-1|=1$ の中心（内部）にあるため、この極を囲む周回積分を求める。</p>
+            </div>
+
+            <div class="solve-step">
+                <h5>ステップ2: 公式の選択</h5>
+                <p>分母の次数が $3$ であるため、コーシーの積分公式（高階微分版）において $n=2$ を適用する：</p>
+                <div class="math-block">
+                    $$\oint_C \frac{f(z)}{(z-\alpha)^{3}} dz = \frac{2j\pi}{2!} f^{(2)}(\alpha)$$
+                </div>
+            </div>
+
+            <div class="solve-step">
+                <h5>ステップ3: 分子の関数の微分と極値代入</h5>
+                <p>分子の関数を $f(z) = 2z^2 + 1$ とする。この $f(z)$ は複素平面全体で正則である。</p>
+                <ul>
+                    <li>1階微分: $f'(z) = 4z$</li>
+                    <li>2階微分: $f''(z) = 4$ (定数関数)</li>
+                </ul>
+                <p>特異点 $z = \alpha = 1$ を代入すると、 $f''(1) = 4$ である。</p>
+            </div>
+
+            <div class="solve-step">
+                <h5>ステップ4: 積分値の算出</h5>
+                <p>公式に代入して計算を実行する：</p>
+                <div class="math-block">
+                    $$I = \frac{2j\pi}{2} \cdot 4 = 4j\pi$$
+                </div>
+            </div>
+
+            <div class="answer-box">
+                答え: $4j\pi$
+            </div>
+
+            <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+            <h3>【第2問】留数定理を用いた周回積分</h3>
+            <p><strong>問題</strong>: 周回積分 $\oint_C \frac{z + 1}{4z^3 - z} dz \quad (C: |z|=1)$ を計算せよ。</p>
+
+            <div class="solve-step">
+                <h5>ステップ1: 分母の因数分解と特異点の抽出</h5>
+                <p>分母 $4z^3 - z = z(2z-1)(2z+1) = 4z\left(z - \frac{1}{2}\right)\left(z + \frac{1}{2}\right) = 0$ より、特異点は以下の3点である：</p>
+                <div class="math-block">
+                    $$z = 0, \quad z = \frac{1}{2}, \quad z = -\frac{1}{2}$$
+                </div>
+                <p>これら3つの特異点はすべて、積分路 $C: |z|=1$ の内部に含まれる **1位の極** である。</p>
+            </div>
+
+            <div class="solve-step">
+                <h5>ステップ2: 各極における留数の計算</h5>
+                <p>被積分関数を $F(z) = \frac{z+1}{z(2z-1)(2z+1)}$ とする。</p>
+                <ul>
+                    <li>
+                        <strong>$z=0$ での留数:</strong>
+                        $$\text{Res}[F, 0] = \lim_{z \to 0} z F(z) = \lim_{z \to 0} \frac{z+1}{(2z-1)(2z+1)} = \frac{0+1}{(-1)(1)} = -1$$
+                    </li>
+                    <li>
+                        <strong>$z=1/2$ での留数:</strong>
+                        $$\text{Res}[F, 1/2] = \lim_{z \to 1/2} \left(z-\frac{1}{2}\right) F(z) = \lim_{z \to 1/2} \frac{z+1}{4z\left(z+\frac{1}{2}\right)} = \frac{\frac{1}{2}+1}{4\left(\frac{1}{2}\right)\left(\frac{1}{2}+\frac{1}{2}\right)} = \frac{\frac{3}{2}}{2 \cdot 1} = \frac{3}{4}$$
+                    </li>
+                    <li>
+                        <strong>$z=-1/2$ での留数:</strong>
+                        $$\text{Res}[F, -1/2] = \lim_{z \to -1/2} \left(z+\frac{1}{2}\right) F(z) = \lim_{z \to -1/2} \frac{z+1}{4z\left(z-\frac{1}{2}\right)} = \frac{-\frac{1}{2}+1}{4\left(-\frac{1}{2}\right)\left(-\frac{1}{2}-\frac{1}{2}\right)} = \frac{\frac{1}{2}}{-2 \cdot (-1)} = \frac{1}{4}$$
+                    </li>
+                </ul>
+            </div>
+
+            <div class="solve-step">
+                <h5>ステップ3: 留数の総和と留数定理の適用</h5>
+                <p>すべての極における留数の和を求める：</p>
+                <div class="math-block">
+                    $$\sum_{k=1}^3 \text{Res}[F, z_k] = -1 + \frac{3}{4} + \frac{1}{4} = 0$$
+                </div>
+                <p>留数定理により、周回積分は以下のようになる：</p>
+                <div class="math-block">
+                    $$I = 2j\pi \sum \text{Res} = 2j\pi \cdot 0 = 0$$
+                </div>
+            </div>
+
+            <div class="answer-box">
+                答え: $0$
+            </div>
+
+            <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+            <h3>【第3問】合成積を用いたラプラス逆変換</h3>
+            <p><strong>問題</strong>: ラプラス逆変換 $\mathcal{L}^{-1}\left[ \frac{1}{(s^2 + 3)^2} \right]$ を求めよ。</p>
+
+            <div class="solve-step">
+                <h5>ステップ1: 関数の分解と個別関数の逆変換</h5>
+                <p>$F(s) = G(s)G(s)$ とする。ただし、 $G(s) = \frac{1}{s^2+3}$ である。</p>
+                <p>基本公式 $\mathcal{L}^{-1}\left[\frac{a}{s^2+a^2}\right] = \sin at$ （$a=\sqrt{3}$）を適用して、 $g(t) = \mathcal{L}^{-1}[G(s)]$ を求める：</p>
+                <div class="math-block">
+                    $$\mathcal{L}^{-1}[G(s)] = \mathcal{L}^{-1}\left[\frac{1}{\sqrt{3}}\frac{\sqrt{3}}{s^2+3}\right] = g(t) = \frac{1}{\sqrt{3}} \sin\sqrt{3}t$$
+                </div>
+            </div>
+
+            <div class="solve-step">
+                <h5>ステップ2: 合成積（畳み込み）の定義式への適用</h5>
+                <p>ラプラス変換の合成積性質 $\mathcal{L}^{-1}[G(s)H(s)] = (g*h)(t)$ より、求める逆変換は $g(t)$ 同士の合成積となる：</p>
+                <div class="math-block">
+                    $$I = (g*g)(t) = \int_0^t g(u)g(t-u)du = \int_0^t \left(\frac{1}{\sqrt{3}}\sin\sqrt{3}u\right) \left(\frac{1}{\sqrt{3}}\sin\sqrt{3}(t-u)\right) du$$
+                    $$= \frac{1}{3} \int_0^t \sin\sqrt{3}u \sin(\sqrt{3}t - \sqrt{3}u) du$$
+                </div>
+            </div>
+
+            <div class="solve-step">
+                <h5>ステップ3: 積和の公式による変形</h5>
+                <p>三角関数の積和の公式 $\sin A \sin B = \frac{1}{2}\{\cos(A-B) - \cos(A+B)\}$ を適用する：</p>
+                <p>$A = \sqrt{3}u, \ B = \sqrt{3}t - \sqrt{3}u$ とすると、 $A-B = 2\sqrt{3}u - \sqrt{3}t$, \ $A+B = \sqrt{3}t$ となる：</p>
+                <div class="math-block">
+                    $$I = \frac{1}{3} \int_0^t \frac{1}{2} \left\{ \cos(2\sqrt{3}u - \sqrt{3}t) - \cos\sqrt{3}t \right\} du$$
+                    $$= \frac{1}{6} \int_0^t \cos(2\sqrt{3}u - \sqrt{3}t) du - \frac{1}{6} \int_0^t \cos\sqrt{3}t \, du$$
+                </div>
+            </div>
+
+            <div class="solve-step">
+                <h5>ステップ4: 積分の実行と整理</h5>
+                <p>第1項は $u$ について積分し、第2項は定数の積分（$u$ に依存しないため $t$ を掛けるだけ）である：</p>
+                <div class="math-block">
+                    $$I = \frac{1}{6} \left[ \frac{\sin(2\sqrt{3}u - \sqrt{3}t)}{2\sqrt{3}} \right]_0^t - \frac{t}{6} \cos\sqrt{3}t$$
+                    $$= \frac{1}{12\sqrt{3}} \left\{ \sin(\sqrt{3}t) - \sin(-\sqrt{3}t) \right\} - \frac{t}{6} \cos\sqrt{3}t$$
+                </div>
+                <p>$\sin(-\theta) = -\sin\theta$ であるため、 $\sin\sqrt{3}t - \sin(-\sqrt{3}t) = 2\sin\sqrt{3}t$ となり、式を整理する：</p>
+                <div class="math-block">
+                    $$I = \frac{2\sin\sqrt{3}t}{12\sqrt{3}} - \frac{t}{6}\cos\sqrt{3}t = \frac{1}{6\sqrt{3}}\sin\sqrt{3}t - \frac{t}{6}\cos\sqrt{3}t$$
+                </div>
+            </div>
+
+            <div class="answer-box">
+                答え: $\frac{1}{6\sqrt{3}}\sin\sqrt{3}t - \frac{t}{6}\cos\sqrt{3}t$
+            </div>
+        </section>
+
+        <!-- SHEET 4 -->
+        <section class="sheet-section" id="sheet4">
+            <h2>【シート4】全演習問題・詳細解答（完全版）</h2>
+            <p>スライドに掲載されているすべての問題の、途中式を省略しない詳細な計算過程・思考プロセスおよび答えの一覧です。</p>
+<h3>3.1 第1章：複素数・複素平面・べき級数展開</h3>
+<h4>演習問題1</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: $z = -1 + j$ のとき、$z^{11}$ を計算せよ。（スライド17ページ）
+</div>
+<p style="font-weight: 700; color: var(--accent-color); margin-top: 1rem;">🧠 思考の過程</p>
+<p>複素数を高階乗計算する場合、直交形式（$a+jb$）のまま計算するのではなく、<strong>極形式</strong>（$r e^{j\theta}$）に変換してド・モアブルの公式（または指数法則）を適用するのが最も効率的です。</p>
+<p>💡<strong><strong>【ポイント】</strong>：偏角の周期性（$2\pi$ で一周して元に戻る性質）を利用して、大きな角度を小さくまとめます。</strong></p>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ol><li>$z = -1 + j$ を極形式にする。</li></ol>
+<ul><li>絶対値 $r = |z| = \sqrt{(-1)^2 + 1^2} = \sqrt{2}$</li></ul>
+<ul><li>偏角 $\theta$ は、実部 $-1$、虚部 $1$ より、第2象限の角度なので $\theta = \frac{3}{4}\pi$。</li></ul>
+<ul><li>したがって、$z = \sqrt{2} e^{j\frac{3}{4}\pi}$ と表せる。</li></ul>
+<ol><li>指数法則を適用して $z^{11}$ を計算する。</li></ol>
+<p>$$z^{11} = \left(\sqrt{2} e^{j\frac{3}{4}\pi}\right)^{11} = (\sqrt{2})^{11} e^{j\frac{33}{4}\pi}$$</p>
+<ol><li>項を整理する。</li></ol>
+<ul><li>$(\sqrt{2})^{11} = 2^{11/2} = 2^5 \cdot \sqrt{2} = 32\sqrt{2}$</li></ul>
+<ul><li>偏角 $\frac{33}{4}\pi$ に注目する。 $\frac{33}{4}\pi = 8\pi + \frac{1}{4}\pi$ です。</li></ul>
+<ul><li>💡<strong>【なぜ？】</strong>： $8\pi = 2\pi \times 4$ （つまり4回転分）は元の角度と全く同じ位置を指すため、消去できます。</li></ul>
+<p>$$e^{j\frac{33}{4}\pi} = e^{j\left(8\pi + \frac{\pi}{4}\right)} = e^{j\frac{\pi}{4}}$$</p>
+<ol><li>直交形式に戻す。</li></ol>
+<p>$$z^{11} = 32\sqrt{2} \cdot e^{j\frac{\pi}{4}} = 32\sqrt{2} \left( \cos\frac{\pi}{4} + j\sin\frac{\pi}{4} \right) = 32\sqrt{2} \left( \frac{1}{\sqrt{2}} + j\frac{1}{\sqrt{2}} \right) = 32 + j32$$</p>
+<div class="answer-box">答え: $32 + j32$</div>
+<ul><li></li></ul>
+<h4>演習問題2</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: $z^3 = -4\sqrt{3} + j4$ を満たす複素数 $z$ を計算せよ。（スライド18ページ）
+</div>
+<p style="font-weight: 700; color: var(--accent-color); margin-top: 1rem;">🧠 思考の過程</p>
+<p>これは複素数の3乗根を求める問題です。極形式で表した上で、偏角に $2k\pi$ の周期性を明示して3等分します。</p>
+<p>💡<strong><strong>【ポイント】</strong>： $n$ 乗根は複素平面上で原点中心の円上に等間隔で並びます。3乗根の場合は、正三角形の頂点を形成するように3つの解が求まります。</strong></p>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ol><li>右辺 $w = -4\sqrt{3} + j4$ を極形式で表す。</li></ol>
+<ul><li>絶対値 $R = |w| = \sqrt{(-4\sqrt{3})^2 + 4^2} = \sqrt{48 + 16} = \sqrt{64} = 8$</li></ul>
+<ul><li>偏角 $\phi$ は、第2象限にあり、$\tan\phi = \frac{4}{-4\sqrt{3}} = -\frac{1}{\sqrt{3}} \implies \phi = \frac{5}{6}\pi$。</li></ul>
+<ul><li>したがって、$w = 8 e^{j\left(\frac{5}{6}\pi + 2k\pi\right)} \quad (k \in \mathbb{Z})$ と書ける。</li></ul>
+<ol><li>$z = r e^{j\theta}$ とおき、$z^3 = w$ に代入する。</li></ol>
+<p>$$r^3 e^{j3\theta} = 8 e^{j\left(\frac{5}{6}\pi + 2k\pi\right)}$$</p>
+<ol><li>各要素を比較する。</li></ol>
+<ul><li>$r^3 = 8 \implies r = 2$ (絶対値は実数かつ正の数)</li></ul>
+<ul><li>$3\theta = \frac{5}{6}\pi + 2k\pi \implies \theta_k = \frac{5\pi + 12k\pi}{18} \quad (k = 0, 1, 2)$</li></ul>
+<ol><li>$k = 0, 1, 2$ に対応する解を求める。</li></ol>
+<ul><li><strong>$k=0$ のとき</strong>: $\theta_0 = \frac{5}{18}\pi \implies z_0 = 2\left(\cos\frac{5}{18}\pi + j\sin\frac{5}{18}\pi\right)$</li></ul>
+<ul><li><strong>$k=1$ のとき</strong>: $\theta_1 = \frac{17}{18}\pi \implies z_1 = 2\left(\cos\frac{17}{18}\pi + j\sin\frac{17}{18}\pi\right)$</li></ul>
+<ul><li><strong>$k=2$ のとき</strong>: $\theta_2 = \frac{29}{18}\pi \implies z_2 = 2\left(\cos\frac{29}{18}\pi + j\sin\frac{29}{18}\pi\right)$</li></ul>
+<div class="answer-box">答え: $z = 2\left\{\cos\left(\frac{5+12k}{18}\pi\right) + j\sin\left(\frac{5+12k}{18}\pi\right)\right\} \quad (k = 0, 1, 2)$</div>
+<ul><li></li></ul>
+<h4>演習問題3 (テイラー展開・マクローリン展開)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>:<br>[1] 次の実関数について、$x=0$ 周りでのマクローリン展開を4次まで導け。（スライド20ページ）<br>(a) $\sin(x)$, (b) $\cos(x)$, (c) $\exp(x)$, (d) $\frac{1}{1-x}$<br>[3] 各設問で指定される $x=x_0$ 周りでのテイラー展開を計算せよ。（スライド20ページ）<br>(a) $\sin(x)$ を $x_0 = \pi$ 周りで展開<br>(b) $\cos(x)$ を $x_0 = \pi/2$ 周りで展開<br>(c) $\frac{1}{1+x}$ を $x_0 = 0$ 周りで展開<br>(d) $\sin(x)$ を $x_0 = 2$ 周りで展開<br>(e) $\frac{1}{1+x}$ を $x_0 = 3$ 周りで展開
+</div>
+<ul><li><strong>[1] の解答（マクローリン展開の定義 $f(x) = \sum \frac{f^{(n)}(0)}{n!}x^n$ による計算）</strong>:</li></ul>
+<ul><li>(a) $f(x) = \sin(x) \implies f(0)=0, f'(0)=1, f''(0)=0, f'''(0)=-1, f^{(4)}(0)=0$</li></ul>
+<p>$$\sin(x) = x - \frac{x^3}{3!} + O(x^5) = x - \frac{x^3}{6} + O(x^5)$$</p>
+<ul><li>(b) $f(x) = \cos(x) \implies f(0)=1, f'(0)=0, f''(0)=-1, f'''(0)=0, f^{(4)}(0)=1$</li></ul>
+<p>$$\cos(x) = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} + O(x^6) = 1 - \frac{x^2}{2} + \frac{x^4}{24} + O(x^6)$$</p>
+<ul><li>(c) $f(x) = \exp(x) \implies$ すべての $n$ について $f^{(n)}(0)=1$</li></ul>
+<p>$$\exp(x) = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + O(x^5) = 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \frac{x^4}{24} + O(x^5)$$</p>
+<ul><li>(d) $f(x) = \frac{1}{1-x} = (1-x)^{-1} \implies f(0)=1, f'(0)=1, f''(0)=2, f'''(0)=6, f^{(4)}(0)=24$</li></ul>
+<p>$$\frac{1}{1-x} = 1 + x + x^2 + x^3 + x^4 + O(x^5)$$</p>
+<ul><li><strong>[3] の解答（変数変換 $t = x - x_0$ による計算）</strong>:</li></ul>
+<ul><li>(a) $x_0 = \pi$: $t = x - \pi \implies x = t + \pi$。</li></ul>
+<p>$$\sin(x) = \sin(t+\pi) = -\sin(t) = -\left( t - \frac{t^3}{3!} + \dots \right) = -(x-\pi) + \frac{(x-\pi)^3}{6} + O((x-\pi)^5)$$</p>
+<ul><li>(b) $x_0 = \pi/2$: $t = x - \frac{\pi}{2} \implies x = t + \frac{\pi}{2}$。</li></ul>
+<p>$$\cos(x) = \cos\left(t+\frac{\pi}{2}\right) = -\sin(t) = -t + \frac{t^3}{6} - \dots = -\left(x-\frac{\pi}{2}\right) + \frac{1}{6}\left(x-\frac{\pi}{2}\right)^3 + O\left(\left(x-\frac{\pi}{2}\right)^5\right)$$</p>
+<ul><li>(c) $\frac{1}{1+x}$ の $x_0=0$ 周り:</li></ul>
+<p>$$\frac{1}{1+x} = \frac{1}{1-(-x)} = 1 - x + x^2 - x^3 + x^4 + O(x^5)$$</p>
+<ul><li>(d) $x_0 = 2$: $t = x - 2 \implies x = t + 2$。</li></ul>
+<p>$$\sin(x) = \sin(t+2) = \sin(t)\cos(2) + \cos(t)\sin(2) = \cos(2)\left( t - \frac{t^3}{6} + \dots \right) + \sin(2)\left( 1 - \frac{t^2}{2} + \frac{t^4}{24} - \dots \right)$$</p>
+<p>$$\sin(x) = \sin(2) + \cos(2)(x-2) - \frac{\sin(2)}{2}(x-2)^2 - \frac{\cos(2)}{6}(x-2)^3 + \frac{\sin(2)}{24}(x-2)^4 + \dots$$</p>
+<ul><li>(e) $x_0 = 3$: $t = x - 3 \implies x = t + 3$。</li></ul>
+<p>$$\frac{1}{1+x} = \frac{1}{4+t} = \frac{1}{4} \cdot \frac{1}{1 + \frac{t}{4}} = \frac{1}{4} \left\{ 1 - \frac{t}{4} + \left(\frac{t}{4}\right)^2 - \left(\frac{t}{4}\right)^3 + \dots \right\}$$</p>
+<p>$$\frac{1}{1+x} = \frac{1}{4} - \frac{x-3}{16} + \frac{(x-3)^2}{64} - \frac{(x-3)^3}{256} + O((x-3)^4)$$</p>
+<ul><li></li></ul>
+<h4>演習問題4 (マクローリン展開の応用、および双曲線関数の証明)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>:<br>[4] 次の実関数の $x=0$ 近傍でのマクローリン展開を4次まで求めよ。（スライド24ページ）<br>(a) $\sin^2 x$, (b) $\exp(x^2)$, (c) $x\exp(x)$, (d) $\frac{1}{-2+x}$, (e) $\exp(2x)$, (f) $\sin(3x)\cos(x)$, (g) $x\sin(x/3)\cos(x)$<br>[5] 双曲線関数に対して、次の等式が成り立つことを示せ。<br>(a) $\cosh^2 x - \sinh^2 x = 1$<br>(b) $\sinh(x+y) = \sinh x \cosh y + \cosh x \sinh y$<br>(c) $\cosh(x+y) = \cosh x \cosh y + \sinh x \sinh y$
+</div>
+<ul><li><strong>[4] の解答（既知のマクローリン展開を利用した代入法・展開法）</strong>:</li></ul>
+<ul><li>(a) $\sin^2 x$: 半角の公式を用いて $\sin^2 x = \frac{1-\cos(2x)}{2}$。</li></ul>
+<p>$\cos(2x) = 1 - \frac{(2x)^2}{2!} + \frac{(2x)^4}{4!} - \dots = 1 - 2x^2 + \frac{2}{3}x^4 - \dots$</p>
+<p>$$\sin^2 x = \frac{1 - \left(1 - 2x^2 + \frac{2}{3}x^4\right)}{2} = x^2 - \frac{1}{3}x^4 + O(x^6)$$</p>
+<ul><li>(b) $\exp(x^2)$: $e^t = 1 + t + \frac{t^2}{2!} + \dots$ に $t = x^2$ を代入。</li></ul>
+<p>$$\exp(x^2) = 1 + x^2 + \frac{x^4}{2} + O(x^6)$$</p>
+<ul><li>(c) $x\exp(x)$: $x\left( 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \dots \right)$。</li></ul>
+<p>$$x\exp(x) = x + x^2 + \frac{x^3}{2} + \frac{x^4}{6} + O(x^5)$$</p>
+<ul><li>(d) $\frac{1}{-2+x}$: 分母を整理して $-2$ で括る。</li></ul>
+<p>$$\frac{1}{-2+x} = -\frac{1}{2} \cdot \frac{1}{1 - \frac{x}{2}} = -\frac{1}{2} \left( 1 + \frac{x}{2} + \frac{x^2}{4} + \frac{x^3}{8} + \frac{x^4}{16} + \dots \right) = -\frac{1}{2} - \frac{x}{4} - \frac{x^2}{8} - \frac{x^3}{16} - \frac{x^4}{32} + O(x^5)$$</p>
+<ul><li>(e) $\exp(2x)$: $e^t$ に $t = 2x$ を代入。</li></ul>
+<p>$$\exp(2x) = 1 + 2x + \frac{(2x)^2}{2} + \frac{(2x)^3}{6} + \frac{(2x)^4}{24} + \dots = 1 + 2x + 2x^2 + \frac{4}{3}x^3 + \frac{2}{3}x^4 + O(x^5)$$</p>
+<ul><li>(f) $\sin(3x)\cos(x)$: 積和の公式 $\sin A \cos B = \frac{1}{2}\{\sin(A+B) + \sin(A-B)\}$ を適用。</li></ul>
+<p>$\sin(3x)\cos(x) = \frac{1}{2}\{\sin(4x) + \sin(2x)\}$</p>
+<p>$\sin(4x) = 4x - \frac{(4x)^3}{6} = 4x - \frac{32}{3}x^3$</p>
+<p>$\sin(2x) = 2x - \frac{(2x)^3}{6} = 2x - \frac{4}{3}x^3$</p>
+<p>加算して $\frac{1}{2}$ 倍する：$\frac{1}{2}\left( 6x - 12x^3 \right) = 3x - 6x^3 + O(x^5)$</p>
+<ul><li>(g) $x\sin(x/3)\cos(x)$: 同様に積和を適用。</li></ul>
+<p>$\sin(x/3)\cos(x) = \frac{1}{2}\left\{ \sin\left(\frac{4}{3}x\right) + \sin\left(-\frac{2}{3}x\right) \right\} = \frac{1}{2}\left\{ \sin\left(\frac{4}{3}x\right) - \sin\left(\frac{2}{3}x\right) \right\}$</p>
+<p>$\sin\left(\frac{4}{3}x\right) = \frac{4}{3}x - \frac{1}{6}\left(\frac{4}{3}x\right)^3 = \frac{4}{3}x - \frac{32}{81}x^3$</p>
+<p>$\sin\left(\frac{2}{3}x\right) = \frac{2}{3}x - \frac{1}{6}\left(\frac{2}{3}x\right)^3 = \frac{2}{3}x - \frac{4}{81}x^3$</p>
+<p>引いて $\frac{1}{2}$ 倍する：$\frac{1}{2}\left( \frac{2}{3}x - \frac{28}{81}x^3 \right) = \frac{1}{3}x - \frac{14}{81}x^3 + O(x^5)$</p>
+<p>全体に $x$ を掛ける：</p>
+<p>$$x\sin(x/3)\cos(x) = \frac{x^2}{3} - \frac{14}{81}x^4 + O(x^6)$$</p>
+<ul><li><strong>[5] の証明（双曲線関数の定義 $\cosh x = \frac{e^x+e^{-x}}{2}, \sinh x = \frac{e^x-e^{-x}}{2}$ を代入して展開）</strong>:</li></ul>
+<ul><li>(a) $\cosh^2 x - \sinh^2 x$:</li></ul>
+<p>$$\left(\frac{e^x+e^{-x}}{2}\right)^2 - \left(\frac{e^x-e^{-x}}{2}\right)^2 = \frac{e^{2x} + 2 + e^{-2x}}{4} - \frac{e^{2x} - 2 + e^{-2x}}{4} = \frac{4}{4} = 1 \quad \text{(証明終)}$$</p>
+<ul><li>(b) 右辺を展開する:</li></ul>
+<p>$$\sinh x \cosh y + \cosh x \sinh y = \left(\frac{e^x-e^{-x}}{2}\right)\left(\frac{e^y+e^{-y}}{2}\right) + \left(\frac{e^x+e^{-x}}{2}\right)\left(\frac{e^y-e^{-y}}{2}\right)$$</p>
+<p>$$= \frac{(e^{x+y} + e^{x-y} - e^{-x+y} - e^{-(x+y)}) + (e^{x+y} - e^{x-y} + e^{-x+y} - e^{-(x+y)})}{4}$$</p>
+<p>$$= \frac{2e^{x+y} - 2e^{-(x+y)}}{4} = \frac{e^{x+y} - e^{-(x+y)}}{2} = \sinh(x+y) \quad \text{(証明終)}$$</p>
+<ul><li>(c) 右辺を展開する:</li></ul>
+<p>$$\cosh x \cosh y + \sinh x \sinh y = \left(\frac{e^x+e^{-x}}{2}\right)\left(\frac{e^y+e^{-y}}{2}\right) + \left(\frac{e^x-e^{-x}}{2}\right)\left(\frac{e^y-e^{-y}}{2}\right)$$</p>
+<p>$$= \frac{(e^{x+y} + e^{x-y} + e^{-x+y} + e^{-(x+y)}) + (e^{x+y} - e^{x-y} - e^{-x+y} + e^{-(x+y)})}{4}$$</p>
+<p>$$= \frac{2e^{x+y} + 2e^{-(x+y)}}{4} = \frac{e^{x+y} + e^{-(x+y)}}{2} = \cosh(x+y) \quad \text{(証明終)}$$</p>
+<ul><li></li></ul>
+<h3>3.2 第2章：複素関数とその微分</h3>
+<h4>演習問題1</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 次の方程式を満たす $z$ を $xy$ 平面上に図示せよ。（スライド56ページ）<br>$$(-1 + j2)z + (-1 - j2)\bar{z} - 4 = 0$$
+</div>
+<p style="font-weight: 700; color: var(--accent-color); margin-top: 1rem;">🧠 思考の過程</p>
+<p>複素平面上の条件式を $xy$ 平面上の実数方程式に直すため、$z = x + jy$ および $\bar{z} = x - jy$ を代入して整理します。</p>
+<p>💡<strong><strong>【ポイント】</strong>：共役な複素数の和をとると、虚部が必ずキャンセルされ、実部のみが残ります。</strong></p>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ol><li>$z = x+jy, \bar{z} = x-jy$ を方程式に代入する。</li></ol>
+<p>$$(-1 + j2)(x + jy) + (-1 - j2)(x - jy) - 4 = 0$$</p>
+<ol><li>各項を展開する。</li></ol>
+<p>$$(-x - 2y) + j(2x - y) + (-x - 2y) - j(2x - y) - 4 = 0$$</p>
+<ol><li>実部と虚部をまとめる（虚部は互いに打ち消し合って消滅する）。</li></ol>
+<p>$$-2x - 4y - 4 = 0$$</p>
+<ol><li>式を簡略化する（両辺を $-2$ で割る）。</li></ol>
+<p>$$x + 2y + 2 = 0 \implies y = -\frac{1}{2}x - 1$$</p>
+<div class="answer-box">答え: </div>
+<p>$xy$ 平面上において、傾き $-\frac{1}{2}$、 $y$ 切片 $-1$ の<strong>直線</strong>。</p>
+<ul><li>図示のポイント: $(0, -1)$ と $(-2, 0)$ を通る直線を引く。</li></ul>
+<ul><li></li></ul>
+<h4>演習問題2</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 次の方程式を満たす $z$ を $xy$ 平面上に図示せよ。（スライド57ページ）<br>$$|z + 2| = |z - j|$$
+</div>
+<p style="font-weight: 700; color: var(--accent-color); margin-top: 1rem;">🧠 思考の過程</p>
+<p>複素数の絶対値の幾何学的意味は「2点間の距離」です。$|z - \alpha| = |z - \beta|$ は、2点 $\alpha, \beta$ から等距離にある点 $z$ の軌跡、すなわち「2点を結ぶ線分の垂直二等分線」を意味します。数式で解くには、両辺を2乗して $z = x + jy$ を代入します。</p>
+<p>💡<strong><strong>【重要】</strong>：絶対値を計算する際は、両辺を2乗して複素数を実数方程式（$|z|^2 = x^2+y^2$）に変換するのが定石です。</strong></p>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ol><li>幾何学的な意味の確認：</li></ol>
+<p>点 $-2$ と点 $j$ の垂直二等分線。</p>
+<ol><li>代数的な計算：両辺を2乗する。</li></ol>
+<p>$$|z+2|^2 = |z-j|^2$$</p>
+<p>$$(x+2)^2 + y^2 = x^2 + (y-1)^2$$</p>
+<p>$$x^2 + 4x + 4 + y^2 = x^2 + y^2 - 2y + 1$$</p>
+<ol><li>共通項を消去し、整理する。</li></ol>
+<p>$$4x + 4 = -2y + 1 \implies 2y = -4x - 3 \implies y = -2x - 1.5$$</p>
+<div class="answer-box">答え: </div>
+<p>2点 $-2$ と $j$ を結ぶ線分の<strong>垂直二等分線</strong>（直線 $y = -2x - 1.5$）。</p>
+<ul><li></li></ul>
+<h4>演習問題3</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 単位円 $|z| = 1$ を複素変換 $w = \frac{2z - j}{z + j}$ によって移した $xy$ 平面上の図形を求めよ。（スライド58ページ）
+</div>
+<p style="font-weight: 700; color: var(--accent-color); margin-top: 1rem;">🧠 思考の過程</p>
+<p>$w$ 平面上の図形を求めるため、変換式を $z = (\dots)$ の形に変形し、それを $|z| = 1$ に代入します。</p>
+<p>💡<strong><strong>【ポイント】</strong>： $z \to w$ の写像は、一度 $z = g(w)$ に解き直してから既知の条件式（今回は $|z|=1$）に代入するアプローチが最もスムーズです。</strong></p>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ol><li>$w = \frac{2z - j}{z + j}$ を $z$ について解く。</li></ol>
+<p>$$w(z + j) = 2z - j \implies wz + jw = 2z - j$$</p>
+<p>$$z(w - 2) = -jw - j = -j(w + 1)$$</p>
+<p>$$z = -j \frac{w + 1}{w - 2}$$</p>
+<ol><li>単位円の条件 $|z| = 1$ に代入する。</li></ol>
+<p>$$\left| -j \frac{w + 1}{w - 2} \right| = 1$$</p>
+<p>絶対値の性質 $|-j| = 1$ より、</p>
+<p>$$\left| \frac{w + 1}{w - 2} \right| = 1 \implies |w + 1| = |w - 2|$$</p>
+<ol><li>$w = u + jv$ とおき、式を整理する。</li></ol>
+<p>$$|u + 1 + jv|^2 = |u - 2 + jv|^2$$</p>
+<p>$$(u + 1)^2 + v^2 = (u - 2)^2 + v^2$$</p>
+<p>$$u^2 + 2u + 1 = u^2 - 4u + 4$$</p>
+<p>$$6u = 3 \implies u = \frac{1}{2}$$</p>
+<div class="answer-box">答え: </div>
+<p>$w$ 平面上の実部が $\frac{1}{2}$ である直線（実軸に垂直で、点 $(1/2, 0)$ を通る直線 $u = \frac{1}{2}$）。</p>
+<ul><li></li></ul>
+<h4>演習問題4 (メビウス変換の証明)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>:<br>① メビウス変換 $w = \frac{\alpha z + \beta}{\gamma z + \delta} \ (\alpha\delta - \beta\gamma \neq 0, \ z \neq -\delta/\gamma)$ によって、 $z$ 平面上の異なる点が $w$ 平面上の異なる点に1対1対応することを示せ。<br>② $\beta = -\bar{\alpha}, \ \delta = -\bar{\gamma}$ のとき、 $z$ 平面上の原点を中心とする単位円 $C$ は、 $w$ 平面上の実軸に対応することを示せ。（スライド60ページ）<br>③ $\text{Im}\frac{\delta}{\gamma} < 0$ のとき、単位円の内部 $|z| < 1$ は $w$ 平面の上半面（$\text{Im } w  0$）に対応することを示せ。（スライド61ページ）
+</div>
+<ul><li><strong>①の証明</strong>:</li></ul>
+<p>$z_1 \neq z_2$ のとき $w_1 \neq w_2$ となることを対偶（$w_1 = w_2 \implies z_1 = z_2$）で示す。</p>
+<p>$$\frac{\alpha z_1 + \beta}{\gamma z_1 + \delta} = \frac{\alpha z_2 + \beta}{\gamma z_2 + \delta}$$</p>
+<p>$$(\alpha z_1 + \beta)(\gamma z_2 + \delta) = (\alpha z_2 + \beta)(\gamma z_1 + \delta)$$</p>
+<p>$$\alpha\gamma z_1 z_2 + \alpha\delta z_1 + \beta\gamma z_2 + \beta\delta = \alpha\gamma z_1 z_2 + \alpha\delta z_2 + \beta\gamma z_1 + \beta\delta$$</p>
+<p>$$\alpha\delta z_1 + \beta\gamma z_2 = \alpha\delta z_2 + \beta\gamma z_1$$</p>
+<p>$$(\alpha\delta - \beta\gamma)z_1 = (\alpha\delta - \beta\gamma)z_2$$</p>
+<p>仮定より $\alpha\delta - \beta\gamma \neq 0$ であるから、両辺をこれで割ると $z_1 = z_2$ となる。したがって1対1に対応する。 (証明終)</p>
+<ul><li><strong>②の証明</strong>:</li></ul>
+<p>$\beta = -\bar{\alpha}, \delta = -\bar{\gamma}$ を代入すると、 $w = \frac{\alpha z - \bar{\alpha}}{\gamma z - \bar{\gamma}}$ となる。</p>
+<p>この虚部 $\text{Im } w$ を計算する。$\text{Im } w = \frac{w - \bar{w}}{2j}$。</p>
+<p>$$\bar{w} = \frac{\bar{\alpha}\bar{z} - \alpha}{\bar{\gamma}\bar{z} - \gamma}$$</p>
+<p>$$w - \bar{w} = \frac{\alpha z - \bar{\alpha}}{\gamma z - \bar{\gamma}} - \frac{\bar{\alpha}\bar{z} - \alpha}{\bar{\gamma}\bar{z} - \gamma} = \frac{(\alpha z - \bar{\alpha})(\bar{\gamma}\bar{z} - \gamma) - (\bar{\alpha}\bar{z} - \alpha)(\gamma z - \bar{\gamma})}{|\gamma z - \bar{\gamma}|^2}$$</p>
+<p>分子を展開して整理すると、 $(\alpha\bar{\gamma} - \bar{\alpha}\gamma)(z\bar{z} - 1)$ となる。</p>
+<p>単位円上では $z\bar{z} = |z|^2 = 1$ であるため、分子は $0$ になる。</p>
+<p>したがって、 $\text{Im } w = 0$ となり、これは $w$ 平面の実軸に対応する。 (証明終)</p>
+<ul><li><strong>③の証明</strong>:</li></ul>
+<p>②と同様の計算により、</p>
+<p>$$\text{Im } w = \text{Im}\left(\frac{\delta}{\gamma}\right) \frac{|z|^2 - 1}{|\gamma z + \delta|^2} \cdot (\text{定数因子})$$</p>
+<p>となる。$\text{Im}\frac{\delta}{\gamma} < 0$ のとき、単位円の内部 $|z| < 1 \implies |z|^2 - 1 < 0$ であるから、</p>
+<p>$$\text{Im } w = (\text{負の数}) \times (\text{負 of 数}) > 0$$</p>
+<p>となり、これは $w$ 平面の上半面に対応する。 (証明終)</p>
+<ul><li></li></ul>
+<h4>演習問題5 (メビウス変換の決定)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>:<br>① $z$ 平面上の $z_1 = 1, z_2 = j, z_3 = -2$ を、 $w$ 平面上の $0, 1, \infty$ に移すメビウス変換を求めよ。（スライド62ページ）<br>② 同じ $z_1, z_2, z_3$ を、 $w$ 平面上の $w_1 = 2, w_2 = 2j, w_3 = 3$ に移す変換 $w = h(z)$ を求めよ。（スライド62ページ）
+</div>
+<ul><li><strong>①の解答</strong>:</li></ul>
+<p>メビウス変換の基本形 $w = \frac{\alpha z + \beta}{\gamma z + \delta}$ において：</p>
+<ul><li>$z = -2$ で $w = \infty$ になるため、分母は $z = -2$ のとき $0$ になる $\implies \gamma z + \delta = c(z + 2)$。</li></ul>
+<ul><li>$z = 1$ で $w = 0$ になるため、分子は $z = 1$ のとき $0$ になる $\implies \alpha z + \beta = a(z - 1)$。</li></ul>
+<ul><li>したがって、 $w = k \frac{z-1}{z+2}$ とおける。</li></ul>
+<ul><li>$z = j$ のとき $w = 1$ となる条件より、</li></ul>
+<p>$$1 = k \frac{j-1}{j+2} \implies k = \frac{j+2}{j-1} = \frac{(j+2)(-j-1)}{(j-1)(-j-1)} = \frac{1 - j - 2j - 2}{2} = \frac{-1 - 3j}{2}$$</p>
+<p>$$w = \frac{-1-3j}{2} \cdot \frac{z-1}{z+2}$$</p>
+<ul><li><strong>②の解答</strong>:</li></ul>
+<p>相異なる3点を別の3点に移す変換は、一度それぞれを $0, 1, \infty$ に移す中間変換を介して求めます。</p>
+<p>$z$ を $0, 1, \infty$ に移す変換を $g(z)$、 $w$ を $0, 1, \infty$ に移す変換を $f(w)$ とすると、</p>
+<p>$$f(w) = g(z) \implies w = h(z) = f^{-1}(g(z))$$</p>
+<p>として求められます。</p>
+<p>💡<strong><strong>【なぜ？】</strong>： $z$ と $w$ をそれぞれ一度同じ「基準状態」に写像することで、2つの変換を直接結びつける方程式を作ることができます。</strong></p>
+<p>$w$ 平面上の $w_1 = 2, w_2 = 2j, w_3 = 3$ を $0, 1, \infty$ に移す変換 $f(w)$ は、①と同様の手順で、</p>
+<p>$$f(w) = \frac{2j-3}{2j-2} \cdot \frac{w-2}{w-3}$$</p>
+<p>と求まる。ここで定数部分を整理すると、</p>
+<p>$$\frac{2j-3}{2j-2} = \frac{(2j-3)(2j+2)}{(2j-2)(2j+2)} = \frac{-4 + 4j - 6j - 6}{-4-4} = \frac{-10-2j}{-8} = \frac{5+j}{4}$$</p>
+<p>となるため、 $f(w) = \frac{5+j}{4} \cdot \frac{w-2}{w-3}$ です。</p>
+<p>これと①で求めた $g(z) = \frac{-1-3j}{2} \cdot \frac{z-1}{z+2}$ が等しいとおきます。</p>
+<p>$$\frac{5+j}{4} \cdot \frac{w-2}{w-3} = \frac{-1-3j}{2} \cdot \frac{z-1}{z+2}$$</p>
+<p>$$\frac{w-2}{w-3} = \frac{4}{5+j} \cdot \frac{-1-3j}{2} \cdot \frac{z-1}{z+2} = \frac{2(5-j)}{26}(-1-3j) \cdot \frac{z-1}{z+2}$$</p>
+<p>$$= \frac{(5-j)(-1-3j)}{13} \cdot \frac{z-1}{z+2} = \frac{-5 - 15j + j - 3}{13} \cdot \frac{z-1}{z+2} = \frac{-8-14j}{13} \cdot \frac{z-1}{z+2}$$</p>
+<p>ここで $k = \frac{-8-14j}{13} \cdot \frac{z-1}{z+2}$ とおいて $w$ について解きます。</p>
+<p>$$\frac{w-2}{w-3} = k \implies w-2 = kw - 3k \implies w(1-k) = 2-3k \implies w = \frac{2-3k}{1-k}$$</p>
+<p>分子と分母に $13(z+2)$ を掛けて整理します。</p>
+<p>$$w = \frac{2 \cdot 13(z+2) - 3(-8-14j)(z-1)}{13(z+2) - (-8-14j)(z-1)}$$</p>
+<p>$$= \frac{26z + 52 + (24+42j)z - (24+42j)}{13z + 26 + (8+14j)z - (8+14j)}$$</p>
+<p>$$= \frac{(50+42j)z + (28-42j)}{(21+14j)z + (18-14j)}$$</p>
+<p>これが求める変換 $w = h(z)$ です。</p>
+<ul><li></li></ul>
+<h3>3.3 第3章：複素関数</h3>
+<h4>演習問題1</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: $z = 1 + j$ の対数 $\log z$ を計算せよ。（スライド79ページ）
+</div>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ol><li>定義式: $\log z = \log |z| + j(\theta + 2n\pi) \quad (n \in \mathbb{Z})$。</li></ol>
+<ol><li>$z = 1 + j$ の絶対値と偏角を求める。</li></ol>
+<ul><li>$|z| = \sqrt{1^2 + 1^2} = \sqrt{2}$</li></ul>
+<ul><li>$\theta = \frac{\pi}{4}$</li></ul>
+<ol><li>定義式に代入する。</li></ol>
+<p>$$\log(1+j) = \log\sqrt{2} + j\left(\frac{\pi}{4} + 2n\pi\right) = \frac{1}{2}\ln 2 + j\left(\frac{\pi}{4} + 2n\pi\right) \quad (n \in \mathbb{Z})$$</p>
+<div class="answer-box">答え: $\frac{1}{2}\ln 2 + j\left(\frac{\pi}{4} + 2n\pi\right) \quad (n \in \mathbb{Z})$</div>
+<ul><li></li></ul>
+<h4>演習問題2</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: $z = j$ の $1/3$ 乗を計算せよ。（スライド80ページ）
+</div>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ol><li>$j$ を極形式（一般角）で表す。</li></ol>
+<p>$$j = e^{j\left(\frac{\pi}{2} + 2k\pi\right)}$$</p>
+<ol><li>$1/3$ 乗を行う。</li></ol>
+<p>$$j^{1/3} = e^{j\left(\frac{\pi}{6} + \frac{2k\pi}{3}\right)} \quad (k = 0, 1, 2)$$</p>
+<ol><li>$k = 0, 1, 2$ の値を書き出す。</li></ol>
+<ul><li><strong>$k=0$</strong>: $e^{j\frac{\pi}{6}} = \cos\frac{\pi}{6} + j\sin\frac{\pi}{6} = \frac{\sqrt{3}}{2} + j\frac{1}{2}$</li></ul>
+<ul><li><strong>$k=1$</strong>: $e^{j\frac{5\pi}{6}} = \cos\frac{5\pi}{6} + j\sin\frac{5\pi}{6} = -\frac{\sqrt{3}}{2} + j\frac{1}{2}$</li></ul>
+<ul><li><strong>$k=2$</strong>: $e^{j\frac{9\pi}{6}} = e^{j\frac{3\pi}{2}} = \cos\frac{3\pi}{2} + j\sin\frac{3\pi}{2} = -j$</li></ul>
+<div class="answer-box">答え: $\pm\frac{\sqrt{3}}{2} + j\frac{1}{2}, \ -j$ （3つの異なる値を持つ3価関数）</div>
+<ul><li></li></ul>
+<h4>演習問題3</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 複素関数 $w = \sin z$ の逆関数を計算せよ。（スライド81〜83ページ）
+</div>
+<p style="font-weight: 700; color: var(--accent-color); margin-top: 1rem;">🧠 思考の過程</p>
+<p>$\sin z = w$ となる $z$ を $w$ の式で表します。三角関数の指数表示の定義を用いて、二次方程式へと帰着させます。</p>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ol><li>三角関数の定義式を代入する。</li></ol>
+<p>$$w = \sin z = \frac{e^{jz} - e^{-jz}}{2j}$$</p>
+<ol><li>両辺に $2j$ を掛け、整理する。</li></ol>
+<p>$$2jw = e^{jz} - e^{-jz}$$</p>
+<ol><li>$X = e^{jz}$ とおく。このとき $e^{-jz} = \frac{1}{X}$ となる。</li></ol>
+<p>$$2jw = X - \frac{1}{X} \implies X^2 - 2jw X - 1 = 0$$</p>
+<ol><li>二次方程式の解の公式を適用する。</li></ol>
+<p>$$X = jw \pm \sqrt{(jw)^2 - (-1)} = jw \pm \sqrt{1 - w^2}$$</p>
+<p>5. 両辺の対数をとる。</p>
+<p>$$jz = \log\left(jw \pm \sqrt{1 - w^2}\right) \implies z = -j \log\left(jw \pm \sqrt{1 - w^2}\right)$$</p>
+<div class="answer-box">答え: $z = \sin^{-1} w = -j \log\left(jw \pm \sqrt{1 - w^2}\right)$</div>
+<ul><li></li></ul>
+<p>## 4. 【複素積分・留数・定積分】重要問題詳細解説</p>
+<h3>4.1 第4章：複素関数の積分</h3>
+<h4>演習問題1 (線積分の媒介変数表示計算)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 次の4つの曲線からなる閉路 $C = C_1 + C_2 + C_3 + C_4$ に沿って、 (1) $\oint_C z dz$, (2) $\oint_C z^2 dz$ を計算せよ。（スライド125ページ）<br>* $C_1: z(t) = 2 + e^{j\frac{\pi}{2}t} \quad (0 \le t \le 1)$<br>* $C_2: z(t) = 6 + j - 4t \quad (1 \le t \le 2)$<br>* $C_3: z(t) = -2 - je^{j\frac{\pi}{2}t} \quad (2 \le t \le 3)$<br>* $C_4: z(t) = 3e^{j\pi t} \quad (3 \le t \le 4)$
+</div>
+<ul><li><strong>思考の過程（超重要ショートカット）</strong>:</li></ul>
+<p>被積分関数 $f(z) = z$ および $f(z) = z^2$ は、複素平面全体で<strong>正則</strong>（微分可能）な関数です。</p>
+<p>積分路 $C$ は閉曲線（始点と終点が一致してループしている）になっています。</p>
+<p>したがって、媒介変数の面倒な積分計算を一切行うことなく、<strong>コーシーの積分定理</strong>から直ちに値を求めることができます。</p>
+<p>💡<strong><strong>【試験対策ポイント】</strong>：正則関数を閉曲線（ループ）で積分すると、必ず $0$ になります。これは保存力場で1周仕事をするのと全く同じ物理的意味を持ちます。</strong></p>
+<ul><li><strong>解説</strong>:</li></ul>
+<ul><li>$f(z) = z$ および $f(z) = z^2$ は全平面で正則。</li></ul>
+<ul><li>積分路 $C$ は閉曲線（1周して元に戻る）である。</li></ul>
+<ul><li>コーシーの積分定理より、正則関数を閉曲線に沿って1周積分した値は必ず $0$ になる。</li></ul>
+<div class="answer-box">答え: </div>
+<p>(1) $\oint_C z dz = 0$</p>
+<p>(2) $\oint_C z^2 dz = 0$</p>
+<ul><li></li></ul>
+<h4>演習問題2 (線積分の計算と路の独立性)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 次の曲線 $C_1, C_2$ に沿った積分 $\int_{C_1} e^z dz$ および $\int_{C_2} e^z dz$ をそれぞれ求めよ。（スライド126ページ）<br>* $C_1$ は以下の3つの直線からなる折れ線経路：<br>* $z(t) = 2 - (1-j)t \quad (0 \le t \le 1)$<br>* $z(t) = 2 + j - t \quad (1 \le t \le 2)$<br>* $z(t) = 4 + 5j - 2(1+j)t \quad (2 \le t \le 3)$<br>* $C_2$ は以下の直線経路：<br>* $z(t) = 2 - \frac{1}{3}(4+j)t \quad (0 \le t \le 3)$
+</div>
+<p style="font-weight: 700; color: var(--accent-color); margin-top: 1rem;">🧠 思考の過程</p>
+<p>被積分関数 $f(z) = e^z$ は複素平面全体で<strong>正則</strong>な関数です。</p>
+<p>正則関数を積分する場合、<strong>「始点と終点が同じであれば、積分の値は経路（積分路）の選び方によらない」</strong>という重要な定理があります。</p>
+<p>まずは、 $C_1$ と $C_2$ の始点と終点を確認します。</p>
+<ul><li><strong>$C_1$ の始点と終点</strong>:</li></ul>
+<ul><li>始点: $t = 0 \implies z(0) = 2$</li></ul>
+<ul><li>終点: $t = 3 \implies z(3) = 4 + 5j - 2(1+j)(3) = 4 + 5j - 6 - 6j = -2 - j$</li></ul>
+<ul><li><strong>$C_2$ の始点と終点</strong>:</li></ul>
+<ul><li>始点: $t = 0 \implies z(0) = 2$</li></ul>
+<ul><li>終点: $t = 3 \implies z(3) = 2 - \frac{1}{3}(4+j)(3) = 2 - 4 - j = -2 - j$</li></ul>
+<p>双方とも、始点は $P(2)$、終点は $Q(-2-j)$ で一致しています。</p>
+<p>したがって、 $\int_{C_1} e^z dz = \int_{C_2} e^z dz$ となり、その値は原始関数 $F(z) = e^z$ を用いた定積分のように計算できます。</p>
+<ul><li><strong>計算過程（ショートカット解法）</strong>:</li></ul>
+<p>$$I = \int_{C_1} e^z dz = \int_{C_2} e^z dz = \left[ e^z \right]_2^{-2-j} = e^{-2-j} - e^2$$</p>
+<p>ここで $e^{-2-j} = e^{-2} e^{-j} = e^{-2}(\cos(-1) + j\sin(-1)) = e^{-2}(\cos 1 - j\sin 1)$ なので、</p>
+<p>$$I = e^{-2}(\cos 1 - j\sin 1) - e^2$$</p>
+<ul><li><strong>計算過程（媒介変数表示 $C_2$ による直接計算）</strong>:</li></ul>
+<p>経路 $C_2: z(t) = 2 - \frac{1}{3}(4+j)t$ について、 $dz = -\frac{1}{3}(4+j)dt$ です。</p>
+<p>$$I = \int_0^3 e^{2 - \frac{1}{3}(4+j)t} \left\{ -\frac{1}{3}(4+j) \right\} dt$$</p>
+<p>変数変換 $u = 2 - \frac{1}{3}(4+j)t \implies du = -\frac{1}{3}(4+j)dt$ を行うと、積分区間は $t: 0 \to 3$ から $u: 2 \to -2-j$ に移ります。</p>
+<p>$$I = \int_2^{-2-j} e^u du = \left[ e^u \right]_2^{-2-j} = e^{-2-j} - e^2$$</p>
+<p>となり、媒介変数を用いた直接積分によっても、路の独立性を用いた結果と完全に一致することが確かめられます。</p>
+<div class="answer-box">答え: $e^{-2-j} - e^2$  (または $e^{-2}(\cos 1 - j\sin 1) - e^2$)</div>
+<ul><li></li></ul>
+<h4>演習問題3 (留数・公式による周回積分)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 周回積分 $I_k = \oint_{C_k} \frac{2z - 2}{z(z - 2)} dz \quad (k = 1, 2, 3)$ を求めよ。（スライド127ページ）<br>* $C_1$: 特異点 $z=0$ のみを囲む半径 $1/2$ の円。<br>* $C_2$: 特異点 $z=2$ のみを囲む半径 $1/2$ の円。<br>* $C_3$: 特異点 $z=0$ と $z=2$ の両方を囲む半径 $3$ の円。
+</div>
+<p style="font-weight: 700; color: var(--accent-color); margin-top: 1rem;">🧠 思考の過程</p>
+<p>被積分関数 $f(z) = \frac{2z - 2}{z(z - 2)}$ には、分母が $0$ になる2つの特異点（極） $z=0$ と $z=2$ があります。積分路 $C_k$ がどの特異点を内部に含むかによって、コーシーの積分公式（または留数定理）を適用します。</p>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ul><li><strong>$C_1$ の場合（$z=0$ のみを囲む）</strong>:</li></ul>
+<p>被積分関数を $\frac{\left(\frac{2z - 2}{z - 2}\right)}{z}$ と変形すると、コーシーの積分公式より、 $\alpha = 0$、 $g(z) = \frac{2z-2}{z-2}$（$C_1$ の内部で正則）とおける。</p>
+<p>$$I_1 = 2j\pi \cdot g(0) = 2j\pi \cdot \left( \frac{2(0) - 2}{0 - 2} \right) = 2j\pi \cdot 1 = 2j\pi$$</p>
+<ul><li><strong>$C_2$ の場合（$z=2$ のみを囲む）</strong>:</li></ul>
+<p>同様に、 $\frac{\left(\frac{2z - 2}{z}\right)}{z - 2}$ と変形し、 $\alpha = 2$、 $h(z) = \frac{2z-2}{z}$ とおく。</p>
+<p>$$I_2 = 2j\pi \cdot h(2) = 2j\pi \cdot \left( \frac{2(2) - 2}{2} \right) = 2j\pi \cdot 1 = 2j\pi$$</p>
+<ul><li><strong>$C_3$ の場合（$z=0, 2$ の両方を囲む）</strong>:</li></ul>
+<p>多重連結領域のコーシーの積分定理、あるいは留数定理より、両方の積分値の和となる。</p>
+<p>$$I_3 = I_1 + I_2 = 2j\pi + 2j\pi = 4j\pi$$</p>
+<div class="answer-box">答え: </div>
+<ul><li>$\oint_{C_1} f(z) dz = 2j\pi$</li></ul>
+<ul><li>$\oint_{C_2} f(z) dz = 2j\pi$</li></ul>
+<ul><li>$\oint_{C_3} f(z) dz = 4j\pi$</li></ul>
+<ul><li></li></ul>
+<h4>演習問題4 (コーシーの積分公式)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 次の周回積分を求めよ。（スライド128ページ）<br>(4) $\oint_C \frac{z^2 + 1}{z^2 - 2jz} dz \quad (C: |z| = 1)$<br>(5) $\oint_C \frac{e^z}{z} dz \quad (C: |z| = 1)$
+</div>
+<ul><li><strong>(4) の計算過程</strong>:</li></ul>
+<ol><li>分母を因数分解して特異点を求める。</li></ol>
+<p>$$z^2 - 2jz = z(z - 2j) = 0 \implies \text{特異点は} \ z = 0, \ \text{かつ} \ 2j$$</p>
+<ol><li>積分路 $C: |z| = 1$ の内部にある特異点を確認する。</li></ol>
+<ul><li>$|0| = 0 < 1$ （内部にある）</li></ul>
+<ul><li>$|2j| = 2 > 1$ （外部にある）</li></ul>
+<ol><li>コーシーの積分公式が使えるように変形する。</li></ol>
+<p>$$\oint_C \frac{\left( \frac{z^2 + 1}{z - 2j} \right)}{z} dz$$</p>
+<p>分子の関数 $g(z) = \frac{z^2 + 1}{z - 2j}$ は $C$ の内部で正則である。</p>
+<ol><li>公式 $I = 2j\pi \cdot g(0)$ を適用する。</li></ol>
+<p>$$g(0) = \frac{0^2 + 1}{0 - 2j} = \frac{1}{-2j} = \frac{j}{2}$$</p>
+<p>$$I = 2j\pi \cdot \left( \frac{j}{2} \right) = -\pi$$</p>
+<ul><li><strong>(4) の解答</strong>: $-\pi$</li></ul>
+<ul><li><strong>(5) の計算過程</strong>:</li></ul>
+<ol><li>特異点は $z = 0$。これは $C: |z|=1$ の内部にある。</li></ol>
+<ol><li>分子の $f(z) = e^z$ は全平面で正則。</li></ol>
+<ol><li>コーシーの積分公式より、</li></ol>
+<p>$$I = 2j\pi \cdot f(0) = 2j\pi \cdot e^0 = 2j\pi$$</p>
+<ul><li><strong>(5) の解答</strong>: $2j\pi$</li></ul>
+<ul><li></li></ul>
+<h4>演習問題5 (高階微分版の積分公式)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 周回積分 $\oint_C \frac{z e^z}{\left( z + \frac{j\pi}{2} \right)^2} dz \quad (C: |z| = 2)$ を求めよ。（スライド129ページ）
+</div>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ol><li>特異点は分母が $0$ になる $z = -\frac{j\pi}{2}$ （2位の極）。</li></ol>
+<ol><li>この特異点が $C: |z| = 2$ の内部にあるか確認する。</li></ol>
+<p>$$\left| -\frac{j\pi}{2} \right| = \frac{\pi}{2} \approx 1.57 < 2 \quad \text{(内部にある)}$$</p>
+<ol><li>コーシーの積分公式（高階微分版）を適用する。分母の指数が $2$（$n+1=2 \implies n=1$）なので、分子の関数 $f(z) = z e^z$ の1階微分を用いる。</li></ol>
+<p>$$f'(z) = 1 \cdot e^z + z e^z = (1+z)e^z$$</p>
+<ol><li>特異点を代入して計算する。</li></ol>
+<p>$$I = \frac{2j\pi}{1!} \cdot f'\left(-\frac{j\pi}{2}\right) = 2j\pi \left( 1 - \frac{j\pi}{2} \right) e^{-j\frac{\pi}{2}}$$</p>
+<p>ここでオイラーの公式より、 $e^{-j\frac{\pi}{2}} = -j$ であるから、</p>
+<p>$$I = 2j\pi \left( 1 - \frac{j\pi}{2} \right) (-j) = 2\pi \left( 1 - \frac{j\pi}{2} \right) = 2\pi - j\pi^2$$</p>
+<div class="answer-box">答え: $2\pi - j\pi^2$</div>
+<ul><li></li></ul>
+<h4>演習問題7 (3位の極に対する高階微分公式)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: $\oint_C \frac{2z^2 + 1}{(z-1)^3} dz \quad (C: |z-1|=1)$ を計算せよ。（スライド131ページ）
+</div>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ol><li>特異点は $z = 1$ （3位の極）。これは閉路の内部（中心）にある。</li></ol>
+<ol><li>分子 $f(z) = 2z^2 + 1$ の2階微分（$n+1=3 \implies n=2$）を求める。</li></ol>
+<ul><li>$f'(z) = 4z$</li></ul>
+<ul><li>$f''(z) = 4$</li></ul>
+<ol><li>コーシーの高階微分積分公式に代入する。</li></ol>
+<p>$$I = \frac{2j\pi}{2!} \cdot f''(1) = j\pi \cdot 4 = 4j\pi$$</p>
+<div class="answer-box">答え: $4j\pi$</div>
+<ul><li></li></ul>
+<h3>4.2 第5章：級数展開と留数</h3>
+<h4>演習問題4 (領域の異なるローラン展開)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: $f(z) = \frac{1}{z(z+1)}$ を $z=0$ 周りでローラン展開せよ。<br>(1) $0 < |z| < 1$ の領域（スライド154ページ）<br>(2) $1 < |z| < \infty$ の領域（スライド154ページ）
+</div>
+<p style="font-weight: 700; color: var(--accent-color); margin-top: 1rem;">🧠 思考の過程</p>
+<p>ローラン展開は、展開する<strong>円環領域</strong>によって形が異なります。幾何級数の収束条件 $|t| < 1$ を満たすように式を変形するのが鉄則です。</p>
+<ul><li><strong>(1) の計算過程（領域 $0 < |z| < 1 \implies |z| < 1$）</strong>:</li></ul>
+<ol><li>式を整理する。</li></ol>
+<p>$$f(z) = \frac{1}{z} \cdot \frac{1}{1+z}$$</p>
+<ol><li>$|z| < 1$ より、 $\frac{1}{1+z}$ をそのまま等比級数展開する（収束条件を満たしている）。</li></ol>
+<p>$$\frac{1}{1+z} = \sum_{n=0}^\infty (-1)^n z^n = 1 - z + z^2 - z^3 + \dots$$</p>
+<ol><li>全体に $\frac{1}{z}$ を掛ける。</li></ol>
+<p>$$f(z) = \frac{1}{z}(1 - z + z^2 - z^3 + \dots) = \frac{1}{z} - 1 + z - z^2 + \dots$$</p>
+<ul><li><strong>(1) の解答</strong>: $\frac{1}{z} - 1 + z - z^2 + \dots$</li></ul>
+<ul><li><strong>(2) の計算過程（領域 $1 < |z| < \infty \implies \left|\frac{1}{z}\right| < 1$）</strong>:</li></ul>
+<ol><li>収束条件が $\left|\frac{1}{z}\right| < 1$ となるように、分母を $z$ で括り出す。</li></ol>
+<p>$$f(z) = \frac{1}{z(z+1)} = \frac{1}{z^2 \left(1 + \frac{1}{z}\right)}$$</p>
+<ol><li>$t = \frac{1}{z}$ とおき、 $\frac{1}{1+t}$ を展開する（$|t| < 1$ なので収束する）。</li></ol>
+<p>$$\frac{1}{1 + \frac{1}{z}} = 1 - \frac{1}{z} + \frac{1}{z^2} - \frac{1}{z^3} + \dots$$</p>
+<ol><li>全体に $\frac{1}{z^2}$ を掛ける。</li></ol>
+<p>$$f(z) = \frac{1}{z^2} \left( 1 - \frac{1}{z} + \frac{1}{z^2} - \frac{1}{z^3} + \dots \right) = \frac{1}{z^2} - \frac{1}{z^3} + \frac{1}{z^4} - \frac{1}{z^5} + \dots$$</p>
+<ul><li><strong>(2) の解答</strong>: $\frac{1}{z^2} - \frac{1}{z^3} + \frac{1}{z^4} - \dots$</li></ul>
+<ul><li></li></ul>
+<h4>演習問題6 (留数計算と周回積分)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 次の積分を求めよ。<br>(3) $\oint_{C} \frac{\cos z}{z^2} dz \quad (C: |z| = 1)$（スライド166ページ）<br>(4) $\oint_{C} \frac{\sin z}{(z-1)^4} dz \quad (C: |z-1| = 1)$（スライド167ページ）
+</div>
+<ul><li><strong>(3) の計算過程</strong>:</li></ul>
+<ol><li>被積分関数 $f(z) = \frac{\cos z}{z^2}$ の特異点は $z = 0$ （2位の極）。これは $C$ の内部にある。</li></ol>
+<ol><li>2位の極における留数公式を適用する。</li></ol>
+<p>$$\text{Res}[f, 0] = \frac{1}{(2-1)!} \lim_{z \to 0} \frac{d}{dz} \left\{ z^2 \frac{\cos z}{z^2} \right\} = \lim_{z \to 0} \frac{d}{dz} (\cos z) = \lim_{z \to 0} (-\sin z) = 0$$</p>
+<ol><li>留数定理（またはコーシー의 積分公式）より、</li></ol>
+<p>$$I = 2j\pi \cdot \text{Res}[f, 0] = 2j\pi \cdot 0 = 0$$</p>
+<ul><li><strong>(3) の解答</strong>: $0$</li></ul>
+<ul><li><strong>(4) の計算過程</strong>:</li></ul>
+<ol><li>被積分関数の特異点は $z = 1$ （4位の極）。これは $C$ の内部にある。</li></ol>
+<ol><li>4位の極における留数公式を適用する。</li></ol>
+<p>$$\text{Res}[f, 1] = \frac{1}{3!} \lim_{z \to 1} \frac{d^3}{dz^3} \left\{ (z-1)^4 \frac{\sin z}{(z-1)^4} \right\} = \frac{1}{6} \lim_{z \to 1} \frac{d^3}{dz^3} (\sin z)$$</p>
+<ul><li>1階微分: $\cos z$</li></ul>
+<ul><li>2階微分: $-\sin z$</li></ul>
+<ul><li>3階微分: $-\cos z$</li></ul>
+<p>$$\text{Res}[f, 1] = \frac{1}{6} (-\cos 1) = -\frac{\cos 1}{6}$$</p>
+<ol><li>留数定理より、</li></ol>
+<p>$$I = 2j\pi \cdot \text{Res}[f, 1] = 2j\pi \left( -\frac{\cos 1}{6} \right) = -\frac{j\pi \cos 1}{3}$$</p>
+<ul><li><strong>(4) の解答</strong>: $-\frac{j\pi \cos 1}{3}$</li></ul>
+<ul><li></li></ul>
+<h4>演習問題7 (留数定理の応用周回積分)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 次の周回積分を計算せよ。<br>(2) $\oint_C \frac{z + 1}{4z^3 - z} dz \quad (C: \text{すべての特異点を囲む円、例えば} \ |z| = 1)$（スライド169ページ）
+</div>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ol><li>被積分関数の分母を因数分解して特異点（極）を求める。</li></ol>
+<p>$$4z^3 - z = z(4z^2 - 1) = z(2z - 1)(2z + 1) = 0 \implies \text{特異点は} \ z = 0, \ \frac{1}{2}, \ -\frac{1}{2}$$</p>
+<p>※これらはすべて1位の極であり、閉路 $C$ の内部に含まれる。</p>
+<ol><li>各極における留数を計算する（直接計算型公式）。</li></ol>
+<ul><li><strong>$z=0$ での留数</strong>:</li></ul>
+<p>$$\text{Res}[f, 0] = \lim_{z \to 0} z \frac{z+1}{z(4z^2-1)} = \lim_{z \to 0} \frac{z+1}{4z^2-1} = \frac{0+1}{4(0)^2-1} = -1$$</p>
+<ul><li><strong>$z=\frac{1}{2}$ での留数</strong>:</li></ul>
+<p>$$\text{Res}[f, 1/2] = \lim_{z \to 1/2} \left(z-\frac{1}{2}\right) \frac{z+1}{z \cdot 4\left(z-\frac{1}{2}\right)\left(z+\frac{1}{2}\right)} = \lim_{z \to 1/2} \frac{z+1}{4z\left(z+\frac{1}{2}\right)} = \frac{1/2+1}{4(1/2)(1/2+1/2)} = \frac{3/2}{2 \cdot 1} = \frac{3}{4}$$</p>
+<ul><li><strong>$z=-\frac{1}{2}$ での留数</strong>:</li></ul>
+<p>$$\text{Res}[f, -1/2] = \lim_{z \to -1/2} \left(z+\frac{1}{2}\right) \frac{z+1}{z \cdot 4\left(z-\frac{1}{2}\right)\left(z+\frac{1}{2}\right)} = \lim_{z \to -1/2} \frac{z+1}{4z\left(z-\frac{1}{2}\right)} = \frac{-1/2+1}{4(-1/2)(-1/2-1/2)} = \frac{1/2}{-2 \cdot (-1)} = \frac{1}{4}$$</p>
+<ol><li>すべての留数を足し合わせる。</li></ol>
+<p>$$\sum \text{Res} = -1 + \frac{3}{4} + \frac{1}{4} = 0$$</p>
+<ol><li>留数定理に適用する。</li></ol>
+<p>$$I = 2j\pi \sum \text{Res} = 2j\pi \cdot 0 = 0$$</p>
+<div class="answer-box">答え: $0$</div>
+<ul><li></li></ul>
+<h3>4.3 定積分への応用問題</h3>
+<h4>演習問題1 (三角関数の定積分)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 次の定積分を計算せよ。（スライド172ページ）<br>$$I = \int_0^{2\pi} \frac{1}{5 - 3\cos\theta} d\theta$$
+</div>
+<p style="font-weight: 700; color: var(--accent-color); margin-top: 1rem;">🧠 思考の過程</p>
+<p>区間 $[0, 2\pi]$ の三角関数の積分は、複素平面上の単位円 $C: |z|=1$ における周回積分に変換（型5）します。</p>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ol><li>複素変数 $z = e^{j\theta}$ を導入する。</li></ol>
+<ul><li>$dz = j e^{j\theta} d\theta = jz d\theta \implies d\theta = \frac{1}{jz} dz$</li></ul>
+<ul><li>$\cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2} = \frac{z + z^{-1}}{2} = \frac{z^2 + 1}{2z}$</li></ul>
+<ol><li>積分式に代入する。</li></ol>
+<p>$$I = \oint_C \frac{1}{5 - 3\left(\frac{z^2+1}{2z}\right)} \frac{dz}{jz} = \oint_C \frac{2z}{10z - 3(z^2+1)} \frac{dz}{jz} = \frac{2}{j} \oint_C \frac{1}{-3z^2 + 10z - 3} dz$$</p>
+<p>$$I = \oint_C \frac{2j}{3z^2 - 10z + 3} dz$$</p>
+<ol><li>被積分関数 $F(z) = \frac{2j}{3z^2 - 10z + 3}$ の特異点を求める。</li></ol>
+<p>$$3z^2 - 10z + 3 = (3z - 1)(z - 3) = 0 \implies z = \frac{1}{3}, \ \text{かつ} \ 3$$</p>
+<ol><li>単位円 $C: |z|=1$ の内部にある特異点を抽出する。</li></ol>
+<ul><li>$z = \frac{1}{3}$ （内部にある）</li></ul>
+<ul><li>$z = 3$ （外部にある）</li></ul>
+<p>5. 内部の極 $z = \frac{1}{3}$ における留数を計算する。</p>
+<p>$$\text{Res}[F, 1/3] = \lim_{z \to 1/3} \left( z - \frac{1}{3} \right) \frac{2j}{3\left( z - \frac{1}{3} \right)(z - 3)} = \lim_{z \to 1/3} \frac{2j}{3(z - 3)} = \frac{2j}{3\left(\frac{1}{3} - 3\right)} = \frac{2j}{-8} = -\frac{j}{4}$$</p>
+<p>6. 留数定理を適用する。</p>
+<p>$$I = 2j\pi \cdot \text{Res}[F, 1/3] = 2j\pi \left( -\frac{j}{4} \right) = \frac{\pi}{2}$$</p>
+<div class="answer-box">答え: $\frac{\pi}{2}$</div>
+<ul><li></li></ul>
+<h4>演習問題3 (実有理関数の広義積分)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 次の広義積分を計算せよ。（スライド175〜176ページ）<br>$$I = \int_{-\infty}^\infty \frac{1}{x^2 + 9} dx$$
+</div>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ol><li>被積分関数を複素数化して $F(z) = \frac{1}{z^2 + 9}$ とする。</li></ol>
+<p>分母の次数（2次）は分子の次数（0次）より2以上大きいため、型4が適用できる。</p>
+<ol><li>特異点を求める。</li></ol>
+<p>$$z^2 + 9 = (z - 3j)(z + 3j) = 0 \implies z = 3j, \ \text{かつ} \ -3j$$</p>
+<ol><li>上半平面（$\text{Im}(z) > 0$）にある特異点のみを抽出する。</li></ol>
+<ul><li>$z = 3j$ （抽出）</li></ul>
+<ol><li>極 $z = 3j$ における留数を計算する。</li></ol>
+<p>$$\text{Res}[F, 3j] = \lim_{z \to 3j} (z - 3j) \frac{1}{(z - 3j)(z + 3j)} = \lim_{z \to 3j} \frac{1}{z + 3j} = \frac{1}{6j}$$</p>
+<p>5. 広義積分の公式を適用する。</p>
+<p>$$I = 2j\pi \cdot \text{Res}[F, 3j] = 2j\pi \cdot \frac{1}{6j} = \frac{\pi}{3}$$</p>
+<div class="answer-box">答え: $\frac{\pi}{3}$</div>
+<ul><li></li></ul>
+<p>## 5. 【フーリエ解析・ラプラス変換】重要問題詳細解説</p>
+<h3>5.1 第6章：フーリエ解析とラプラス変換</h3>
+<h4>演習問題1 (フーリエ級数展開)</h4>
+<div class="visual-card"><img src="images/math_fourier_approx.png" alt="フーリエ近似"><div class="caption">図：矩形波のフーリエ調和近似</div></div>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 次の周期関数 $f(x)$（周期 $2\pi$）の複素フーリエ級数展開、および実フーリエ級数展開を求めよ。（スライド185, 186ページ）<br>$$f(x) = \begin{cases} \frac{\pi}{4} & (0 \le x < \pi) \\ -\frac{\pi}{4} & (-\pi \le x < 0) \end{cases}$$
+</div>
+<p style="font-weight: 700; color: var(--accent-color); margin-top: 1rem;">🧠 思考の過程</p>
+<p>この関数は $f(-x) = -f(x)$ を満たすため<strong>奇関数</strong>です。奇関数の実フーリエ展開では、余弦項 $a_n$（および定数項 $a_0$）はすべて $0$ になり、正弦項 $b_n$ のみが残ります。</p>
+<p>💡<strong><strong>【なぜ？】</strong>：奇関数（原点対称）に偶関数（左右対称の $\cos$）を掛けると奇関数になり、それを原点対称な区間 $[-\pi, \pi]$ で積分すると、正負の面積が相殺されて $0$ になるためです。</strong></p>
+<ul><li><strong>計算過程（複素フーリエ係数 $F_n$）</strong>:</li></ul>
+<ol><li>$n = 0$ のとき:</li></ol>
+<p>$$F_0 = \frac{1}{2\pi} \int_{-\pi}^\pi f(x) dx = 0 \quad (\because \text{奇関数の対称性})$$</p>
+<ol><li>$n \neq 0$ のとき:</li></ol>
+<p>$$F_n = \frac{1}{2\pi} \int_{-\pi}^\pi f(x) e^{-jnx} dx = \frac{1}{2\pi} \left\{ \int_{-\pi}^0 \left(-\frac{\pi}{4}\right) e^{-jnx} dx + \int_0^\pi \frac{\pi}{4} e^{-jnx} dx \right\}$$</p>
+<p>$$= \frac{1}{8} \left\{ \left[ \frac{e^{-jnx}}{jn} \right]_{-\pi}^0 - \left[ \frac{e^{-jnx}}{jn} \right]_0^\pi \right\} = \frac{1}{8jn} \left\{ \left(e^0 - e^{jn\pi}\right) - \left(e^{-jn\pi} - e^0\right) \right\}$$</p>
+<p>$$= \frac{1}{8jn} \left\{ (1 - (-1)^n) - ((-1)^n - 1) \right\} = \frac{2 - 2(-1)^n}{8jn} = \frac{1 - (-1)^n}{4jn}$$</p>
+<ul><li><strong>$n$ が偶数のとき</strong>: $F_n = 0$</li></ul>
+<ul><li><strong>$n$ が奇数のとき</strong>: $F_n = \frac{1}{2jn} = -j \frac{1}{2n}$</li></ul>
+<ul><li><strong>計算過程（実フーリエ係数 $a_n, b_n$）</strong>:</li></ul>
+<p>奇関数であるため、 $a_0 = 0$, $a_n = 0$。</p>
+<p>$$b_n = \frac{1}{\pi} \int_{-\pi}^\pi f(x) \sin nx dx = \frac{2}{\pi} \int_0^\pi \frac{\pi}{4} \sin nx dx = \frac{1}{2} \left[ -\frac{\cos nx}{n} \right]_0^\pi$$</p>
+<p>$$= -\frac{1}{2n} (\cos n\pi - \cos 0) = -\frac{1}{2n} ((-1)^n - 1) = \frac{1 - (-1)^n}{2n}$$</p>
+<ul><li><strong>$n$ が偶数のとき</strong>: $b_n = 0$</li></ul>
+<ul><li><strong>$n$ が奇数のとき</strong>: $b_n = \frac{1}{n}$</li></ul>
+<div class="answer-box">答え: </div>
+<ul><li><strong>複素フーリエ級数</strong>:</li></ul>
+<p>$$f(x) = \sum_{n: \text{奇数}} \left( -j \frac{1}{2n} \right) e^{jnx}$$</p>
+<ul><li><strong>実フーリエ級数</strong>:</li></ul>
+<p>$$f(x) = \sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \dots = \sum_{k=1}^\infty \frac{\sin(2k-1)x}{2k-1}$$</p>
+<ul><li></li></ul>
+<h4>演習問題5 (ラプラス逆変換演習・全12問)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: 次の関数のラプラス逆変換を求めよ。（スライド212〜215ページ）<br>(1) $\frac{1}{s^3} + \frac{2}{s^2} - \frac{1}{3s}$<br>(2) $\frac{1}{s-2} + \frac{1}{s+3}$<br>(3) $\frac{1}{s^2 + 4}$<br>(4) $\frac{s}{s^2 + 2}$<br>(5) $\frac{1}{s^2 - 1}$<br>(6) $\frac{1}{(s-1)^2}$<br>(7) $\frac{1}{(s+2)^2 + 9}$<br>(8) $\frac{e^{-3s}}{s-2}$<br>(9) $\frac{e^{-s}}{s^2 - 4}$<br>(10) $\frac{1}{s(s^2 + 4)}$<br>(11) $\frac{1}{(s^2 + 3)^2}$<br>(12) $\frac{1}{s^2 - 4s + 1}$
+</div>
+<ul><li><strong>(1) の解答（線形性とべき乗公式 $\mathcal{L}^{-1}[1/s^n] = \frac{t^{n-1}}{(n-1)!}$）</strong>:</li></ul>
+<p>$$I = \mathcal{L}^{-1}\left[\frac{1}{s^3}\right] + 2\mathcal{L}^{-1}\left[\frac{1}{s^2}\right] - \frac{1}{3}\mathcal{L}^{-1}\left[\frac{1}{s}\right] = \frac{t^2}{2} + 2t - \frac{1}{3}$$</p>
+<ul><li><strong>(2) の解答（指数関数公式 $\mathcal{L}^{-1}[1/(s-a)] = e^{at}$）</strong>:</li></ul>
+<p>$$I = e^{2t} + e^{-3t}$$</p>
+<ul><li><strong>(3) の解答（正弦波公式 $\mathcal{L}^{-1}[a/(s^2+a^2)] = \sin at$）</strong>:</li></ul>
+<p>分母が $s^2 + 2^2$ なので、分子を $2$ に調整して $\frac{1}{2}$ 倍する。</p>
+<p>$$I = \frac{1}{2} \mathcal{L}^{-1}\left[\frac{2}{s^2+2^2}\right] = \frac{1}{2} \sin 2t$$</p>
+<ul><li><strong>(4) の解答（余弦波公式 $\mathcal{L}^{-1}[s/(s^2+a^2)] = \cos at$）</strong>:</li></ul>
+<p>分母が $s^2 + (\sqrt{2})^2$。</p>
+<p>$$I = \cos \sqrt{2}t$$</p>
+<ul><li><strong>(5) の解答（双曲線正弦波公式 $\mathcal{L}^{-1}[1/(s^2-a^2)] = \sinh at$）</strong>:</li></ul>
+<p>$$I = \sinh t$$</p>
+<ul><li><strong>(6) の解答（第1移動法則の適用）</strong>:</li></ul>
+<p>$\frac{1}{s^2}$ を $s \to s-1$ とシフトしたもの。 $\mathcal{L}^{-1}[1/s^2] = t$ より、</p>
+<p>$$I = e^t \cdot t = t e^t$$</p>
+<ul><li><strong>(7) の解答（第1移動法則の適用）</strong>:</li></ul>
+<p>$\frac{1}{s^2 + 3^2}$ を $s \to s+2$ とシフトしたもの。 $\mathcal{L}^{-1}[\frac{1}{s^2+3^2}] = \frac{1}{3}\sin 3t$ より、</p>
+<p>$$I = \frac{1}{3} e^{-2t} \sin 3t$$</p>
+<ul><li><strong>(8) の解答（第2移動法則の適用）</strong>:</li></ul>
+<p>$e^{-3s}$ が掛かっているため、時刻 $3$ の遅れ（第2移動法則）が生じる。</p>
+<p>$\mathcal{L}^{-1}\left[\frac{1}{s-2}\right] = e^{2t}$ より、</p>
+<p>$$I = U(t-3) e^{2(t-3)}$$</p>
+<ul><li><strong>(9) の解答（第2移動法則の適用）</strong>:</li></ul>
+<p>$\mathcal{L}^{-1}\left[\frac{1}{s^2-4}\right] = \frac{1}{2}\sinh 2t$。 $e^{-s}$ の遅れ（$a=1$）より、</p>
+<p>$$I = \frac{1}{2} U(t-1) \sinh 2(t-1)$$</p>
+<ul><li><strong>(10) の解答（積分法則の適用）</strong>:</li></ul>
+<p>$\frac{1}{s}$ が掛かっているため、 $\mathcal{L}^{-1}\left[\frac{1}{s^2+4}\right] = \frac{1}{2}\sin 2t$ の積分となる。</p>
+<p>$$I = \int_0^t \frac{1}{2} \sin 2u du = \left[ -\frac{1}{4} \cos 2u \right]_0^t = -\frac{1}{4} \cos 2t - \left(-\frac{1}{4} \cos 0\right) = \frac{1}{4} (1 - \cos 2t)$$</p>
+<p>※部分分数分解 $\frac{1}{s(s^2+4)} = \frac{1}{4}\left( \frac{1}{s} - \frac{s}{s^2+4} \right)$ を用いても、 $\frac{1}{4}(1 - \cos 2t)$ として同様に求まります。</p>
+<ul><li><strong>(11) の解答（合成積の適用）</strong>:</li></ul>
+<p>$G(s) = \frac{1}{s^2+3} \implies g(t) = \frac{1}{\sqrt{3}}\sin\sqrt{3}t$ とし、 $(g*g)(t)$ を求める。</p>
+<p>$$I = \int_0^t \left(\frac{1}{\sqrt{3}}\sin\sqrt{3}u\right) \left(\frac{1}{\sqrt{3}}\sin\sqrt{3}(t-u)\right) du$$</p>
+<p>$$= \frac{1}{3} \int_0^t \frac{1}{2} \left\{ \cos(\sqrt{3}u - (\sqrt{3}t - \sqrt{3}u)) - \cos(\sqrt{3}u + (\sqrt{3}t - \sqrt{3}u)) \right\} du \quad (\because \text{積和の公式})$$</p>
+<p>💡<strong><strong>【なぜ？】</strong>： $\sin$ 同士の掛け算はそのまま積分できないため、積和の公式を用いて引き算（$\cos - \cos$）の形に変形します。</strong></p>
+<p>$$= \frac{1}{6} \int_0^t \left\{ \cos(2\sqrt{3}u - \sqrt{3}t) - \cos\sqrt{3}t \right\} du$$</p>
+<p>$$= \frac{1}{6} \left[ \frac{\sin(2\sqrt{3}u - \sqrt{3}t)}{2\sqrt{3}} - u \cos\sqrt{3}t \right]_0^t$$</p>
+<p>$$= \frac{1}{6} \left\{ \left( \frac{\sin\sqrt{3}t}{2\sqrt{3}} - t\cos\sqrt{3}t \right) - \left( \frac{\sin(-\sqrt{3}t)}{2\sqrt{3}} - 0 \right) \right\}$$</p>
+<p>$$\sin(-\theta) = -\sin\theta \ \text{より} \ I = \frac{1}{6} \left( \frac{\sin\sqrt{3}t}{\sqrt{3}} - t\cos\sqrt{3}t \right) = \frac{1}{6\sqrt{3}}\sin\sqrt{3}t - \frac{t}{6}\cos\sqrt{3}t$$</p>
+<ul><li><strong>(12) の解答（平方完成と第1移動法則）</strong>:</li></ul>
+<p>分母を平方完成する: $s^2 - 4s + 1 = (s-2)^2 - 3$。</p>
+<p>$\frac{1}{s^2 - 3}$ を $s \to s-2$ とシフトしたもの。 $\mathcal{L}^{-1}\left[\frac{1}{s^2-3}\right] = \frac{1}{\sqrt{3}}\sinh\sqrt{3}t$ より、</p>
+<p>$$I = \frac{1}{\sqrt{3}} e^{2t} \sinh\sqrt{3}t$$</p>
+<ul><li></li></ul>
+<h4>演習問題6 (電気回路・過渡状態解析への応用)</h4>
+<div class="formula-card" style="border-left-color: var(--accent-color); background: var(--bg-color);">
+    <strong>問題</strong>: R-L直列回路において、時刻 $t=0$ で単位衝撃電圧 $e(t) = E \delta(t)$ を印加したときの、流れる電流 $i(t)$ をラプラス変換を用いて求めよ（ただし初期電流 $i(0) = 0$ とする）。（スライド220ページ）
+</div>
+<p style="font-weight: 700; color: var(--accent-color); margin-top: 1rem;">🧠 思考の過程</p>
+<p>回路方程式（微分方程式）を構築し、両辺をラプラス変換して代数方程式に変形し、解いてからラプラス逆変換します。</p>
+<p style="font-weight: 700; color: var(--primary-color); margin-top: 1rem;">📝 計算過程</p>
+<ol><li>回路方程式（キルヒホッフの法則）:</li></ol>
+<p>$$L \frac{di(t)}{dt} + R i(t) = E \delta(t)$$</p>
+<ol><li>両辺をラプラス変換する。 $\mathcal{L}[i(t)] = I(s)$, $\mathcal{L}[\delta(t)] = 1$。</li></ol>
+<p>$$L \{ s I(s) - i(0) \} + R I(s) = E$$</p>
+<ol><li>初期条件 $i(0) = 0$ を代入し、 $I(s)$ について解く。</li></ol>
+<p>$$(Ls + R)I(s) = E \implies I(s) = \frac{E}{Ls + R} = \frac{E}{L} \cdot \frac{1}{s + \frac{R}{L}}$$</p>
+<ol><li>両辺をラプラス逆変換する。</li></ol>
+<p>$$i(t) = \mathcal{L}^{-1}[I(s)] = \frac{E}{L} e^{-\frac{R}{L}t}$$</p>
+<div class="answer-box">答え: $i(t) = \frac{E}{L} e^{-\frac{R}{L}t}$</div>
+        </section>
+
+        <!-- SHEET 5: 暗記必須事項 -->
+        <section class="sheet-section" id="sheet5">
+            <h2>⚡【シート5】暗記必須事項まとめ</h2>
+            <p>試験本番で問題を見た瞬間に頭に浮かべるべき、<strong>一字一句間違えられない公式・定義・変換対</strong>のリストです。色別に優先度が分かれています。</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.2rem; font-size: 0.82rem;">
+                <div style="background: rgba(255,80,80,0.15); border: 1px solid rgba(255,80,80,0.5); border-radius: 6px; padding: 0.4rem 0.7rem;">🔴 <strong>赤</strong>: 絶対暗記（証明なしで即使用）</div>
+                <div style="background: rgba(255,165,0,0.15); border: 1px solid rgba(255,165,0,0.5); border-radius: 6px; padding: 0.4rem 0.7rem;">🟠 <strong>橙</strong>: 重要（手順を覚える）</div>
+                <div style="background: rgba(60,180,120,0.15); border: 1px solid rgba(60,180,120,0.5); border-radius: 6px; padding: 0.4rem 0.7rem;">🟢 <strong>緑</strong>: 覚えておくと得する補足</div>
+                <div style="background: rgba(100,150,255,0.15); border: 1px solid rgba(100,150,255,0.5); border-radius: 6px; padding: 0.4rem 0.7rem;">🔵 <strong>青</strong>: 変換テーブル（ペアで覚える）</div>
+            </div>
+
+            <!-- ① オイラーと極形式 -->
+            <h3>① 複素数の基本 — オイラーの公式と極形式</h3>
+
+            <div class="formula-card" style="border-left: 4px solid #ff5050;">
+                <h5>🔴 オイラーの公式（最重要）</h5>
+                <div class="math-block">$$e^{j\theta} = \cos\theta + j\sin\theta$$</div>
+                <p>特に重要な値：$e^{j\pi} = -1$、$e^{j\pi/2} = j$、$e^{-j\pi/2} = -j$</p>
+            </div>
+
+            <div class="formula-card" style="border-left: 4px solid #ff5050;">
+                <h5>🔴 極形式への変換と乗算</h5>
+                <div class="math-block">$$z = re^{j\theta}, \quad r = |z| = \sqrt{a^2+b^2}, \quad \theta = \arg(z) = \text{atan2}(b, a)$$</div>
+                <div class="math-block">$$z^n = r^n e^{jn\theta} \quad \text{（ド・モアブルの公式）}$$</div>
+                <p>偏角の主値: $-\pi < \theta \le \pi$。象限に注意して求める。</p>
+            </div>
+
+            <div class="formula-card" style="border-left: 4px solid #ff5050;">
+                <h5>🔴 $n$ 乗根の公式</h5>
+                <div class="math-block">$$w^n = Re^{j\Phi} \implies w_k = R^{1/n} e^{j\frac{\Phi + 2k\pi}{n}} \quad (k = 0, 1, \dots, n-1)$$</div>
+                <p>解は複素平面上の半径 $R^{1/n}$ の円に等間隔（角度 $\frac{2\pi}{n}$ ずつ）で並ぶ。</p>
+            </div>
+
+            <div class="formula-card" style="border-left: 4px solid #ff5050;">
+                <h5>🔴 三角関数・双曲線関数の指数表示</h5>
+                <div class="math-block">$$\sin z = \frac{e^{jz} - e^{-jz}}{2j}, \quad \cos z = \frac{e^{jz} + e^{-jz}}{2}$$</div>
+                <div class="math-block">$$\sinh x = \frac{e^x - e^{-x}}{2}, \quad \cosh x = \frac{e^x + e^{-x}}{2}$$</div>
+                <p>重要な恒等式: $\cosh^2 x - \sinh^2 x = 1$</p>
+            </div>
+
+            <!-- ② べき級数 -->
+            <h3>② 必須マクローリン展開（$x=0$ 周り）</h3>
+
+            <div class="formula-card" style="border-left: 4px solid #ff5050;">
+                <h5>🔴 4つの基本展開（収束条件も覚える）</h5>
+                <div class="math-block">
+                    $$e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \cdots \quad (\text{全域収束})$$
+                    $$\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots \quad (\text{全域収束})$$
+                    $$\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots \quad (\text{全域収束})$$
+                    $$\frac{1}{1-x} = 1 + x + x^2 + x^3 + \cdots \quad (|x| < 1 \text{ で収束})$$
+                </div>
+                <p>🟢 応用: $\frac{1}{1+x} = 1 - x + x^2 - x^3 + \cdots$（$x \to -x$ と置換）</p>
+            </div>
+
+            <!-- ③ コーシー・リーマン方程式 -->
+            <h3>③ 正則性の条件 — コーシー・リーマン方程式</h3>
+
+            <div class="formula-card" style="border-left: 4px solid #ff5050;">
+                <h5>🔴 コーシー・リーマン方程式（CR方程式）</h5>
+                <p>$f(z) = u(x,y) + jv(x,y)$ が正則 $\iff$ 以下が成立：</p>
+                <div class="math-block">
+                    $$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$
+                </div>
+                <p>正則なら微分は $f'(z) = \frac{\partial u}{\partial x} + j\frac{\partial v}{\partial x}$ で計算できる。</p>
+            </div>
+
+            <div class="formula-card" style="border-left: 4px solid #ffa030;">
+                <h5>🟠 共役調和関数の復元手順</h5>
+                <ol>
+                    <li>$u(x,y)$ が与えられたとき、CR方程式から $\frac{\partial v}{\partial y} = \frac{\partial u}{\partial x}$ を求める</li>
+                    <li>$y$ で偏積分して $v(x,y) = \int \frac{\partial u}{\partial x} dy + C(x)$ を得る</li>
+                    <li>$\frac{\partial v}{\partial x} = -\frac{\partial u}{\partial y}$ に代入して $C(x)$ を決定する</li>
+                </ol>
+            </div>
+
+            <!-- ④ 複素積分 -->
+            <h3>④ 複素積分の3大公式</h3>
+
+            <div class="formula-card" style="border-left: 4px solid #ff5050;">
+                <h5>🔴 コーシーの積分定理（正則関数の閉路積分）</h5>
+                <div class="math-block">$$\oint_C f(z)\,dz = 0 \quad \text{（$f(z)$ が $C$ の内部で正則なら）}$$</div>
+                <p>逆に言えば、正則関数の線積分は経路によらず（始点・終点だけで決まる）。</p>
+            </div>
+
+            <div class="formula-card" style="border-left: 4px solid #ff5050;">
+                <h5>🔴 コーシーの積分公式と高階微分版</h5>
+                <div class="math-block">
+                    $$\oint_C \frac{f(z)}{z-\alpha}\,dz = 2\pi j\, f(\alpha)$$
+                    $$\oint_C \frac{f(z)}{(z-\alpha)^{n+1}}\,dz = \frac{2\pi j}{n!}\,f^{(n)}(\alpha)$$
+                </div>
+                <p>ここで $\alpha$ は $C$ の内部の点、$f(z)$ は $C$ の内部で正則。</p>
+                <p>🟢 覚え方: 分母の指数が $(n+1)$ なら $n$ 階微分を使う。</p>
+            </div>
+
+            <div class="formula-card" style="border-left: 4px solid #ff5050;">
+                <h5>🔴 留数定理</h5>
+                <div class="math-block">$$\oint_C f(z)\,dz = 2\pi j \sum_{k} \mathrm{Res}[f, z_k]$$</div>
+                <p>$z_k$ は閉路 $C$ の内部にある $f(z)$ の孤立特異点（極）の全て。</p>
+            </div>
+
+            <div class="formula-card" style="border-left: 4px solid #ff5050;">
+                <h5>🔴 $m$ 位の極における留数の計算公式</h5>
+                <div class="math-block">
+                    $$\mathrm{Res}[f, z_0] = \frac{1}{(m-1)!} \lim_{z \to z_0} \frac{d^{m-1}}{dz^{m-1}}\left[(z-z_0)^m f(z)\right]$$
+                </div>
+                <p>特に <strong>1位の極</strong>（最もよく使う）では: $\mathrm{Res}[f, z_0] = \lim_{z \to z_0} (z-z_0)f(z)$</p>
+                <p>分母が $g(z) \cdot (z-z_0)$ と因数分解できるなら: $\mathrm{Res}[f, z_0] = \frac{\text{分子}(z_0)}{g(z_0)}$</p>
+            </div>
+
+            <!-- ⑤ 定積分への応用 -->
+            <h3>⑤ 実定積分への応用（変数変換の型を覚える）</h3>
+
+            <div class="formula-card" style="border-left: 4px solid #ffa030;">
+                <h5>🟠 型5: 三角関数の定積分 $\int_0^{2\pi} R(\cos\theta, \sin\theta)\,d\theta$</h5>
+                <p>$z = e^{j\theta}$ と置換する（$\theta: 0 \to 2\pi$ は単位円 $|z|=1$ を1周）。</p>
+                <div class="math-block">
+                    $$d\theta = \frac{dz}{jz}, \quad \cos\theta = \frac{z + z^{-1}}{2} = \frac{z^2+1}{2z}, \quad \sin\theta = \frac{z - z^{-1}}{2j} = \frac{z^2-1}{2jz}$$
+                </div>
+                <p>代入後、$C: |z|=1$ の周回積分として留数定理を適用する。</p>
+            </div>
+
+            <div class="formula-card" style="border-left: 4px solid #ffa030;">
+                <h5>🟠 型4: 有理関数の広義積分 $\int_{-\infty}^{\infty} P(x)/Q(x)\,dx$</h5>
+                <p>$\deg Q \ge \deg P + 2$ のとき適用可。上半平面の極だけを使う。</p>
+                <div class="math-block">
+                    $$\int_{-\infty}^{\infty} \frac{P(x)}{Q(x)}\,dx = 2\pi j \sum_{\mathrm{Im}(z_k)>0} \mathrm{Res}[f, z_k]$$
+                </div>
+            </div>
+
+            <!-- ⑥ ラプラス変換 -->
+            <h3>⑥ ラプラス変換対（全て暗記）</h3>
+
+            <div class="formula-card" style="border-left: 4px solid #4499ff;">
+                <h5>🔵 基本変換対テーブル</h5>
+                <table style="width:100%; border-collapse: collapse; font-size: 0.9rem;">
+                    <thead>
+                        <tr style="background: rgba(100,150,255,0.2);">
+                            <th style="border:1px solid var(--border-color); padding:0.4rem 0.6rem; text-align:left;">$f(t)$ — 時間領域</th>
+                            <th style="border:1px solid var(--border-color); padding:0.4rem 0.6rem; text-align:left;">$F(s) = \mathcal{L}[f(t)]$ — $s$ 領域</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\delta(t)$（単位インパルス）</td><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$1$</td></tr>
+                        <tr style="background: rgba(100,150,255,0.07);"><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$U(t) = 1$（単位ステップ）</td><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\dfrac{1}{s}$</td></tr>
+                        <tr><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$t$</td><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\dfrac{1}{s^2}$</td></tr>
+                        <tr style="background: rgba(100,150,255,0.07);"><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\dfrac{t^{n-1}}{(n-1)!}$</td><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\dfrac{1}{s^n}$</td></tr>
+                        <tr><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$e^{at}$</td><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\dfrac{1}{s-a}$</td></tr>
+                        <tr style="background: rgba(100,150,255,0.07);"><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\sin at$</td><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\dfrac{a}{s^2+a^2}$</td></tr>
+                        <tr><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\cos at$</td><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\dfrac{s}{s^2+a^2}$</td></tr>
+                        <tr style="background: rgba(100,150,255,0.07);"><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\sinh at$</td><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\dfrac{a}{s^2-a^2}$</td></tr>
+                        <tr><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\cosh at$</td><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\dfrac{s}{s^2-a^2}$</td></tr>
+                        <tr style="background: rgba(100,150,255,0.07);"><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$te^{at}$</td><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\dfrac{1}{(s-a)^2}$</td></tr>
+                        <tr><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$e^{at}\sin bt$</td><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\dfrac{b}{(s-a)^2+b^2}$</td></tr>
+                        <tr style="background: rgba(100,150,255,0.07);"><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$e^{at}\cos bt$</td><td style="border:1px solid var(--border-color); padding:0.35rem 0.6rem;">$\dfrac{s-a}{(s-a)^2+b^2}$</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="formula-card" style="border-left: 4px solid #ff5050;">
+                <h5>🔴 ラプラス変換の重要性質（4つ全て暗記）</h5>
+                <ul>
+                    <li><strong>線形性</strong>: $\mathcal{L}[af+bg] = aF(s) + bG(s)$</li>
+                    <li><strong>微分法則 (1階)</strong>: $\mathcal{L}[f'(t)] = sF(s) - f(0)$</li>
+                    <li><strong>微分法則 (2階)</strong>: $\mathcal{L}[f''(t)] = s^2F(s) - sf(0) - f'(0)$</li>
+                    <li><strong>第1移動定理</strong>: $\mathcal{L}[e^{at}f(t)] = F(s-a)$ ⟺ $\mathcal{L}^{-1}[F(s-a)] = e^{at}f(t)$</li>
+                    <li><strong>第2移動定理</strong>: $\mathcal{L}[U(t-a)f(t-a)] = e^{-as}F(s)$</li>
+                    <li><strong>積分法則</strong>: $\mathcal{L}\!\left[\int_0^t f(\tau)d\tau\right] = \frac{F(s)}{s}$ ⟺ $\frac{1}{s}$ が掛かったら時間積分</li>
+                    <li><strong>合成積（畳み込み）</strong>: $\mathcal{L}[(f*g)(t)] = F(s)G(s)$ ⟺ 積はラプラス空間での合成</li>
+                </ul>
+            </div>
+
+            <div class="formula-card" style="border-left: 4px solid #ffa030;">
+                <h5>🟠 ラプラス逆変換の解法フロー</h5>
+                <ol>
+                    <li><strong>$e^{-as}$ が掛かっている？</strong> → 第2移動定理: $G(s)$ の逆変換 $g(t)$ を先に求め、$U(t-a)g(t-a)$ にする</li>
+                    <li><strong>分母が $(s-a)$ 型？</strong> → 第1移動定理 ($e^{at}$ 倍)</li>
+                    <li><strong>分母が 2次式で因数分解できる？</strong> → 部分分数分解して $\frac{1}{s-a}$ の形に</li>
+                    <li><strong>分母が 2次式で因数分解できない？</strong> → 平方完成 $(s-a)^2+b^2$ にして移動定理 + 三角関数</li>
+                    <li><strong>$\frac{1}{s}$ が掛かっている？</strong> → 積分法則 (時間領域で $\int_0^t$ を取る)</li>
+                    <li><strong>$F(s)^2$ の形？</strong> → 合成積 $(f*f)(t) = \int_0^t f(u)f(t-u)du$</li>
+                </ol>
+            </div>
+
+            <!-- ⑦ フーリエ級数 -->
+            <h3>⑦ フーリエ級数展開の公式</h3>
+
+            <div class="formula-card" style="border-left: 4px solid #ff5050;">
+                <h5>🔴 実フーリエ係数の定義式（周期 $2\pi$）</h5>
+                <div class="math-block">
+                    $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx, \quad a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos nx\,dx, \quad b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin nx\,dx$$
+                    $$f(x) = \frac{a_0}{1} + \sum_{n=1}^{\infty}(a_n \cos nx + b_n \sin nx)$$
+                </div>
+                <p>🔴 <strong>奇関数なら $a_0 = a_n = 0$</strong>（$\cos$ 項は全て消える）</p>
+                <p>🔴 <strong>偶関数なら $b_n = 0$</strong>（$\sin$ 項は全て消える）</p>
+            </div>
+
+            <div class="formula-card" style="border-left: 4px solid #4499ff;">
+                <h5>🔵 複素フーリエ係数の定義式</h5>
+                <div class="math-block">
+                    $$F_n = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x) e^{-jnx}\,dx, \quad f(x) = \sum_{n=-\infty}^{\infty} F_n e^{jnx}$$
+                </div>
+                <p>実展開との関係: $F_n = \frac{a_n - jb_n}{2}$（$n>0$）、$F_0 = \frac{a_0}{2}$</p>
+            </div>
+
+            <!-- ⑧ 三角関数の積と和 -->
+            <h3>⑧ 積和・和積の変換公式（計算で頻繁に使う）</h3>
+
+            <div class="formula-card" style="border-left: 4px solid #3cb878;">
+                <h5>🟢 必ず使う積和の公式</h5>
+                <div class="math-block">
+                    $$\sin A \cos B = \frac{1}{2}\{\sin(A+B) + \sin(A-B)\}$$
+                    $$\cos A \cos B = \frac{1}{2}\{\cos(A-B) + \cos(A+B)\}$$
+                    $$\sin A \sin B = \frac{1}{2}\{\cos(A-B) - \cos(A+B)\}$$
+                </div>
+                <p>フーリエ係数の積分や合成積の計算で<strong>必ず使う</strong>。</p>
+            </div>
+
+            <div class="formula-card" style="border-left: 4px solid #3cb878;">
+                <h5>🟢 半角の公式（2乗を1次に下げる）</h5>
+                <div class="math-block">
+                    $$\sin^2 x = \frac{1 - \cos 2x}{2}, \quad \cos^2 x = \frac{1 + \cos 2x}{2}$$
+                </div>
+            </div>
+
+            <!-- ⑨ 複素対数・逆三角関数 -->
+            <h3>⑨ 複素対数と逆関数（多価関数の扱い）</h3>
+
+            <div class="formula-card" style="border-left: 4px solid #ffa030;">
+                <h5>🟠 複素対数（多値）</h5>
+                <div class="math-block">
+                    $$\log z = \ln|z| + j(\theta + 2n\pi), \quad n \in \mathbb{Z}$$
+                </div>
+                <p>$n=0$ のものを主値 $\mathrm{Log}\,z$ という。計算では必ず $n$ を明記する。</p>
+            </div>
+
+            <div class="formula-card" style="border-left: 4px solid #ffa030;">
+                <h5>🟠 複素逆正弦関数</h5>
+                <div class="math-block">
+                    $$\sin^{-1} w = -j\log\left(jw \pm \sqrt{1-w^2}\right)$$
+                </div>
+                <p>導出手順: $w = \sin z = \frac{e^{jz}-e^{-jz}}{2j}$ とおき、$X = e^{jz}$ の2次方程式を解く。</p>
+            </div>
+
+            <!-- ⑩ 試験直前チェックリスト -->
+            <h3>⑩ 試験直前！ 計算ミス防止チェックリスト</h3>
+
+            <div class="formula-card" style="border-left: 4px solid #ff5050; background: rgba(255,80,80,0.06);">
+                <h5>🔴 これを忘れると即失点！ ミス防止リスト</h5>
+                <ul>
+                    <li>✅ <strong>偏角の象限確認</strong>: $\arg z$ は $(a, b)$ の符号で象限を確認してから計算する（$\arctan(b/a)$ だけでは不十分）</li>
+                    <li>✅ <strong>$n$ 乗根は必ず $n$ 個</strong>: $k = 0, 1, \dots, n-1$ まで書く（$n$ 個ちょうど）</li>
+                    <li>✅ <strong>特異点が積分路の内部か確認</strong>: $|z_0| < r$（積分路半径）かどうかを計算で示す</li>
+                    <li>✅ <strong>極の位数 $m$ の確認</strong>: 分母の因数の指数が $m$、それに応じて $m-1$ 階微分する</li>
+                    <li>✅ <strong>第1移動定理の方向</strong>: $F(s-a) \leftrightarrow e^{+at}f(t)$（符号を逆にしない）</li>
+                    <li>✅ <strong>第2移動定理の条件</strong>: $e^{-as}G(s)$ の形 → $U(t-a)g(t-a)$（$g$ の引数も $t-a$ にシフト）</li>
+                    <li>✅ <strong>初期条件の適用</strong>: ラプラス微分則 $\mathcal{L}[f']=sF-f(0)$ では $f(0)$ を正確に代入する</li>
+                    <li>✅ <strong>$\sin(-\theta) = -\sin\theta$</strong>: 合成積の積分後の評価で符号ミスしやすい</li>
+                    <li>✅ <strong>留数の総和が $0$ になる場合あり</strong>: 全て足して $\sum\mathrm{Res} = 0$ → 積分値 $0$ となる（演習問題7参照）</li>
+                    <li>✅ <strong>フーリエの奇偶判定</strong>: まず $f(-x)$ を計算して奇関数か偶関数か確認してから係数を求める</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+
+    <script>
+        // Theme Toggle Logic
+        const body = document.body;
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeBtnText = document.getElementById('themeBtnText');
+
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        let currentTheme = localStorage.getItem('theme') || (systemPrefersDark ? 'dark' : 'light');
+
+        setTheme(currentTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(currentTheme);
+        });
+
+        function setTheme(theme) {
+            body.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeBtnText.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+        }
+
+        // Sidebar Active Link Logic
+        const sections = document.querySelectorAll('.sheet-section');
+        const navLinks = document.querySelectorAll('.sidebar-nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').slice(1) === current) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
